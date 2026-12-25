@@ -1,0 +1,28 @@
+{
+  "name": "kaghazasaan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KaghazAsaan - Official Document Simplifier (Group 12, BSSE 7th Semester)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w client && npm run test -w server",
+    "test:e2e": "node scripts/e2e.mjs",
+    "make:samples": "python scripts/make_sample_files.py",
+    "docs": "node scripts/build-docs.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "marked": "^18.4.4",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^26.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
