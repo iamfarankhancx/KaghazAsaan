@@ -61,6 +61,19 @@ export default function ExportTab({ doc, analysis, messages }) {
             <p className="text-sm text-slate-500">{analysis.documentType}</p>
           </div>
 
+          {analysis.keyFacts?.length > 0 && (
+            <div data-pdf-block className="py-2">
+              <H>At a glance</H>
+              <table className="w-full text-sm"><tbody>
+                {analysis.keyFacts.map((f, i) => (
+                  <tr key={i} className="border-b border-slate-100 align-top">
+                    <td className="w-[42%] py-1 pr-2 text-slate-500">{showEn && f.label_en}{showUr && f.label_ur && <span className="urdu-inline text-emerald-800">{showEn && ' · '}{f.label_ur}</span>}</td>
+                    <td className="py-1 font-semibold" dir="auto"><Bidi text={f.value} /></td>
+                  </tr>
+                ))}
+              </tbody></table>
+            </div>
+          )}
           {showEn && (
             <div data-pdf-block className="py-2">
               <H>Summary (English)</H>

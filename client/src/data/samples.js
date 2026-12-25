@@ -101,6 +101,14 @@ export const SAMPLES = [
     text: billText,
     analysis: {
       title: 'Final Disconnection Notice – Unpaid Electricity Bill',
+      keyFacts: [
+        { label_en: 'Amount to pay', label_ur: 'ادا کرنے والی رقم', value: 'Rs. 18,450/-' },
+        { label_en: 'Last date to pay', label_ur: 'ادائیگی کی آخری تاریخ', value: '05-01-2027' },
+        { label_en: 'If not paid', label_ur: 'ادا نہ کیا تو', value: 'Electricity cut + Rs. 2,000 reconnection fee' },
+        { label_en: 'Installment request by', label_ur: 'قسطوں کی درخواست', value: '30-12-2026' },
+        { label_en: 'Unpaid months', label_ur: 'بقایا مہینے', value: 'September – November 2026' },
+        { label_en: 'Consumer reference no.', label_ur: 'کنزیومر ریفرنس نمبر', value: '07 11234 5678900' },
+      ],
       documentType: 'Electricity Disconnection Notice',
       language: 'English',
       urgency: 'high',
@@ -181,6 +189,14 @@ export const SAMPLES = [
     text: rentText,
     analysis: {
       title: 'House Rent (Tenancy) Agreement – Satellite Town, Rawalpindi',
+      keyFacts: [
+        { label_en: 'Monthly rent', label_ur: 'ماہانہ کرایہ', value: 'Rs. 45,000/- (by the 5th)' },
+        { label_en: 'Security deposit', label_ur: 'سیکیورٹی ڈپازٹ', value: 'Rs. 90,000/- (refundable)' },
+        { label_en: 'Tenancy period', label_ur: 'کرایہ داری کی مدت', value: '01-01-2027 to 30-11-2027' },
+        { label_en: 'Late fee', label_ur: 'تاخیر کا جرمانہ', value: 'Rs. 500/- per day after the 10th' },
+        { label_en: 'Landlord', label_ur: 'مالک مکان', value: 'Mr. Khalid Mehmood' },
+        { label_en: 'Tenant', label_ur: 'کرایہ دار', value: 'Ms. Sana Iqbal' },
+      ],
       documentType: 'Tenancy / Rent Agreement',
       language: 'English',
       urgency: 'medium',
@@ -267,6 +283,13 @@ export const SAMPLES = [
     text: taxText,
     analysis: {
       title: 'Income Tax Notice – File Your Tax Return for Tax Year 2026',
+      keyFacts: [
+        { label_en: 'What to do', label_ur: 'کیا کرنا ہے', value: 'File income tax return for Tax Year 2026' },
+        { label_en: 'Last date', label_ur: 'آخری تاریخ', value: '15-01-2027' },
+        { label_en: 'Minimum penalty', label_ur: 'کم از کم جرمانہ', value: 'Rs. 10,000/-' },
+        { label_en: 'Where', label_ur: 'کہاں', value: 'Online on IRIS (FBR)' },
+        { label_en: 'NTN / CNIC', label_ur: 'این ٹی این / شناختی کارڈ', value: '33100-9876543-2' },
+      ],
       documentType: 'Tax Notice under Section 114(4)',
       language: 'English',
       urgency: 'high',

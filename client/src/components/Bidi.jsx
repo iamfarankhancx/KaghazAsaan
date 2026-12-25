@@ -13,3 +13,12 @@ export function fixUrduNumbers(text) {
 export default function Bidi({ text }) {
   return fixUrduNumbers(text);
 }
+
+/** AI answers sometimes use **bold** and "* " bullets: show them nicely instead of raw stars. */
+export function plainText(text) {
+  return String(text ?? '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[*-]\s+/gm, '• ');
+}
+export function RichText({ text }) {
+  const s = fixUrduNumbers(String(text ?? '').replace(/^\s*[*-]\s+/gm, '• '));
+  return s.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+}

@@ -16,8 +16,18 @@ function Highlighted({ text, terms }) {
     out.push(text.slice(pos));
     return out;
   }, [text, terms]);
-  const isUrdu = /[\u0600-\u06FF]/.test(text.slice(0, 400));
-  return <div data-testid="doc-text" className={`whitespace-pre-wrap text-[13.5px] leading-relaxed text-slate-700 ${isUrdu ? 'urdu' : ''}`}>{parts}</div>;
+  // Urdu style only when most letters are Urdu; every line still picks its own direction (mixed documents).
+  const letters = text.slice(0, 3000).replace(/[^\p{L}]/gu, '');
+  const isUrdu = (letters.match(/[\u0600-\u06FF]/g) || []).length > letters.length * 0.5;
+  return (
+    <div
+      data-testid="doc-text"
+      className={`whitespace-pre-wrap text-[13.5px] leading-relaxed text-slate-700 ${isUrdu ? 'urdu' : ''}`}
+      style={{ unicodeBidi: 'plaintext', textAlign: 'start', ...(isUrdu ? {} : { fontFamily: "Inter, 'Noto Nastaliq Urdu', sans-serif" }) }}
+    >
+      {parts}
+    </div>
+  );
 }
 
 export default function DocumentView({ doc, terms, onReanalyze, busy }) {

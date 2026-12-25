@@ -89,7 +89,7 @@ handwritten-document recognition guarantees.</p>
 </tr>
 <tr>
 <td>FR‑2</td>
-<td>The system shall extract text from digital PDFs (pdf.js) and run OCR (Tesseract.js, English/Urdu/both) on scanned pages and photos, showing progress.</td>
+<td>The system shall extract text from digital PDFs (pdf.js) and read scanned pages and photos with Gemini Vision when a key is set, otherwise (or on failure) with Tesseract.js OCR (English/Urdu/both), showing progress.</td>
 <td>M1</td>
 </tr>
 <tr>
@@ -99,7 +99,7 @@ handwritten-document recognition guarantees.</p>
 </tr>
 <tr>
 <td>FR‑4</td>
-<td>The system shall generate a plain-language summary, key points and next steps in <strong>English and Urdu</strong> using a free AI API (Gemini; Groq fallback).</td>
+<td>The system shall identify the document type, show its most important facts (“At a glance”, e.g. roll number and test centre, or due date and amount) and generate a plain-language summary, key points and next steps in <strong>English and Urdu</strong> using a free AI API (Gemini; Groq fallback).</td>
 <td>M2</td>
 </tr>
 <tr>
@@ -165,7 +165,7 @@ handwritten-document recognition guarantees.</p>
 <tr>
 <td>NFR‑3</td>
 <td>Privacy</td>
-<td>OCR runs in the browser; only extracted text is sent to the AI; history stays in the user&#39;s own browser.</td>
+<td>Digital PDFs are read in the browser. Scans and photos are sent to Gemini Vision only when an AI key is set (the Tesseract engine keeps OCR fully in the browser). History stays in the user&#39;s own browser.</td>
 </tr>
 <tr>
 <td>NFR‑4</td>

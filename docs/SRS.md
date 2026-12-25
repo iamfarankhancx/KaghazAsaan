@@ -30,9 +30,9 @@ handwritten-document recognition guarantees.
 | ID | Requirement | Module |
 |---|---|---|
 | FR‑1 | The system shall accept PDF, JPG, PNG, WEBP and TXT files up to 15 MB (drag & drop or file picker) and pasted text. | M1 |
-| FR‑2 | The system shall extract text from digital PDFs (pdf.js) and run OCR (Tesseract.js, English/Urdu/both) on scanned pages and photos, showing progress. | M1 |
+| FR‑2 | The system shall extract text from digital PDFs (pdf.js) and read scanned pages and photos with Gemini Vision when a key is set, otherwise (or on failure) with Tesseract.js OCR (English/Urdu/both), showing progress. | M1 |
 | FR‑3 | The user shall be able to view and correct the extracted text and re-analyse it. | M1 |
-| FR‑4 | The system shall generate a plain-language summary, key points and next steps in **English and Urdu** using a free AI API (Gemini; Groq fallback). | M2 |
+| FR‑4 | The system shall identify the document type, show its most important facts (“At a glance”, e.g. roll number and test centre, or due date and amount) and generate a plain-language summary, key points and next steps in **English and Urdu** using a free AI API (Gemini; Groq fallback). | M2 |
 | FR‑5 | The system shall read the summary aloud (Web Speech API). | M2 |
 | FR‑6 | The system shall extract dates (with deadline flag and days remaining), amounts, parties and duties, and highlight dates, amounts and duty words in the document text. | M3 |
 | FR‑7 | The user shall be able to download a calendar reminder (.ics) for a deadline. | M3 |
@@ -47,7 +47,7 @@ handwritten-document recognition guarantees.
 |---|---|---|
 | NFR‑1 | Cost | Zero cost: only free tiers / open-source libraries; no credit card. |
 | NFR‑2 | Security | API keys are stored only in `server/.env` (git-ignored); the browser never receives them; `.env.example` is provided. |
-| NFR‑3 | Privacy | OCR runs in the browser; only extracted text is sent to the AI; history stays in the user's own browser. |
+| NFR‑3 | Privacy | Digital PDFs are read in the browser. Scans and photos are sent to Gemini Vision only when an AI key is set (the Tesseract engine keeps OCR fully in the browser). History stays in the user's own browser. |
 | NFR‑4 | Usability | Bilingual (English/Urdu, correct RTL and Nastaliq font), simple language, a new user can get a summary in 3 clicks. |
 | NFR‑5 | Performance | Digital PDF text extraction < 2 s; AI summary normally < 15 s; repeated documents served from cache instantly. |
 | NFR‑6 | Reliability | No crash when the AI is unavailable, the key is wrong or the free limit (HTTP 429) is reached — the app falls back to Groq, cache, demo or offline mode with a clear message. |

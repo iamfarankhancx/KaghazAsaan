@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import crypto from 'node:crypto';
-import { generate, parseJsonLoose, normalizeAnalysis, configuredProviders, AIError } from './ai.js';
+import { generate, parseJsonLoose, normalizeAnalysis, hasForeignScript, foreignWords, fixForeignScript, toUrduScript, configuredProviders, AIError } from './ai.js';
 import { ANALYZE_SYSTEM, buildAnalyzePrompt, chatSystem, OCR_PROMPT } from './prompts.js';
 
 export const MAX_TEXT = 30000; // characters sent to the AI (free tiers have token limits)
@@ -34,13 +34,28 @@ export function createApp({ env = process.env, fetchImpl = fetch } = {}) {
       const key = crypto.createHash('sha256').update(clipped).digest('hex');
       if (cache.has(key)) return res.json({ ...cache.get(key), cached: true });
 
-      const out = await ai({
-        system: ANALYZE_SYSTEM,
-        messages: [{ role: 'user', content: buildAnalyzePrompt(clipped) }],
-        json: true,
-      });
+      const request = { system: ANALYZE_SYSTEM, messages: [{ role: 'user', content: buildAnalyzePrompt(clipped) }], json: true };
+      let out = await ai(request);
+      let analysis = normalizeAnalysis(parseJsonLoose(out.text));
+      if (hasForeignScript(analysis)) {
+        // one more try that names the wrong words; keep the first answer if this fails or is not better
+        try {
+          const again = await ai({
+            ...request,
+            messages: [
+              ...request.messages,
+              { role: 'assistant', content: out.text },
+              { role: 'user', content: `Your Urdu text contains Hindi/Bengali letters in these words: ${foreignWords(analysis).join(' ')}. Write every Urdu field again using ONLY Urdu (Arabic-script) letters, e.g. "گورنمنٹ", "سمسٹر". Return the complete JSON again.` },
+            ],
+          });
+          const a2 = normalizeAnalysis(parseJsonLoose(again.text));
+          if (!hasForeignScript(a2)) { out = again; analysis = a2; }
+        } catch { /* keep the first answer */ }
+        // still some Hindi/Bengali letters: spell those words with Urdu letters
+        if (hasForeignScript(analysis)) analysis = fixForeignScript(analysis);
+      }
       const result = {
-        analysis: normalizeAnalysis(parseJsonLoose(out.text)),
+        analysis,
         provider: out.provider,
         model: out.model,
         truncated: text.length > MAX_TEXT,
@@ -68,7 +83,7 @@ export function createApp({ env = process.env, fetchImpl = fetch } = {}) {
         { role: 'user', content: question },
       ];
       const out = await ai({ system: chatSystem(text), messages });
-      res.json({ answer: out.text.trim(), provider: out.provider, model: out.model });
+      res.json({ answer: toUrduScript(out.text.trim()), provider: out.provider, model: out.model });
     } catch (e) {
       next(e);
     }

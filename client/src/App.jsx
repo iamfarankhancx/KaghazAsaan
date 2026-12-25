@@ -65,7 +65,7 @@ export default function App() {
       }
     }
     const why = health?.error ? 'Server is not reachable.' : settings.demoMode ? 'Demo mode is on.' : 'No AI key is configured on the server.';
-    return { analysis: offlineAnalysis(text), source: 'offline', notice: `${why} This is a basic offline analysis (no AI). Urdu summary needs the AI.` };
+    return { analysis: offlineAnalysis(text), source: 'offline', notice: `${why} Showing a basic offline reading of the main details (no AI) – add a free Gemini key for a full simple explanation.` };
   }, [useAI, health, settings.demoMode]);
 
   const openText = useCallback(async (text, meta = {}) => {
@@ -93,7 +93,7 @@ export default function App() {
     try {
       const r = await extractText(file, {
         lang: settings.ocrLang,
-        engine: settings.ocrEngine,
+        engine: settings.ocrEngine !== 'tesseract' && useAI && health?.vision ? 'gemini' : 'tesseract',
         onProgress: (p) => setProgress((old) => ({ ...old, step: 'read', message: p.message || (p.stage === 'ocr' ? 'Recognising text (OCR)…' : 'Loading OCR model…'), progress: p.progress })),
       });
       if (r.text.replace(/\s/g, '').length < 20) throw new Error('Could not read enough text from this file. Try a clearer photo, another OCR language, or paste the text.');

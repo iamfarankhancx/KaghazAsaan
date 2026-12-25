@@ -151,6 +151,7 @@ export function buildPlainReport(doc, analysis, lang = 'both') {
   const en = lang !== 'ur';
   const ur = lang !== 'en';
   const lines = [`KaghazAsaan - Document Summary`, `Document: ${analysis.title}`, `Type: ${analysis.documentType}`, `Urgency: ${analysis.urgency}`, ''];
+  if (analysis.keyFacts?.length) lines.push('AT A GLANCE', ...analysis.keyFacts.map((f) => `- ${[en && f.label_en, ur && f.label_ur].filter(Boolean).join(' / ')}: ${f.value}`), '');
   if (en) lines.push('SUMMARY (English)', analysis.summary_en, '', 'KEY POINTS', ...analysis.keyPoints_en.map((p) => `- ${p}`), '', 'WHAT TO DO', ...analysis.actions_en.map((p, i) => `${i + 1}. ${p}`), '');
   if (ur && analysis.summary_ur) lines.push('خلاصہ (اردو)', analysis.summary_ur, '', ...analysis.keyPoints_ur.map((p) => `- ${p}`), '', ...analysis.actions_ur.map((p, i) => `${i + 1}. ${p}`), '');
   lines.push('DATES & DEADLINES', ...analysis.dates.map((d) => `- ${d.label}: ${d.date}${d.isDeadline ? ' (deadline)' : ''}`), '');

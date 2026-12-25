@@ -158,6 +158,63 @@ export function parseJsonLoose(text) {
 const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (v == null ? '' : String(v));
 
+// Small models sometimes slip a Hindi (Devanagari) or Bengali word into Urdu text.
+const FOREIGN_SCRIPT = /[\u0900-\u0DFF]/;
+const urduFields = (a) => [a.summary_ur, ...a.keyPoints_ur, ...a.actions_ur, ...a.keyFacts.map((f) => f.label_ur), ...a.difficultTerms.map((t) => t.meaning_ur)];
+/** True if any Urdu field of a normalised analysis contains letters of another Indic script. */
+export function hasForeignScript(a) {
+  return urduFields(a).some((t) => FOREIGN_SCRIPT.test(t));
+}
+/** The wrong words, e.g. ["گورমেন্ট"], so we can tell the model exactly what to fix. */
+export function foreignWords(a) {
+  const words = urduFields(a).join(' ').split(/\s+/).filter((w) => FOREIGN_SCRIPT.test(w));
+  return [...new Set(words)].slice(0, 8);
+}
+
+// Last resort when the model keeps writing a word in Hindi/Bengali letters: spell it with Urdu letters.
+// Bengali, Gurmukhi and Gujarati letters sit at the same place as Devanagari, 0x80 / 0x100 / 0x180 further on.
+const DEVA = {
+  'अ': 'ا', 'आ': 'آ', 'इ': 'ا', 'ई': 'ای', 'उ': 'ا', 'ऊ': 'او', 'ए': 'ای', 'ऐ': 'اے', 'ओ': 'او', 'औ': 'او', 'ऋ': 'ر',
+  'क': 'ک', 'ख': 'کھ', 'ग': 'گ', 'घ': 'گھ', 'ङ': 'ن', 'च': 'چ', 'छ': 'چھ', 'ज': 'ج', 'झ': 'جھ', 'ञ': 'ن',
+  'ट': 'ٹ', 'ठ': 'ٹھ', 'ड': 'ڈ', 'ढ': 'ڈھ', 'ण': 'ن', 'त': 'ت', 'थ': 'تھ', 'द': 'د', 'ध': 'دھ', 'न': 'ن',
+  'प': 'پ', 'फ': 'ف', 'ब': 'ب', 'भ': 'بھ', 'म': 'م', 'य': 'ی', 'र': 'ر', 'ल': 'ل', 'ळ': 'ل', 'व': 'و',
+  'श': 'ش', 'ष': 'ش', 'स': 'س', 'ह': 'ہ', 'क़': 'ق', 'ख़': 'خ', 'ग़': 'غ', 'ज़': 'ز', 'फ़': 'ف', 'ड़': 'ڑ', 'ढ़': 'ڑھ', 'य़': 'ی',
+  'ा': 'ا', 'ि': '', 'ी': 'ی', 'ु': '', 'ू': 'و', 'ृ': 'ر', 'े': 'ے', 'ै': 'ے', 'ो': 'و', 'ौ': 'و', 'ॉ': 'ا', 'ॅ': 'ے',
+  'ं': 'ں', 'ँ': 'ں', 'ः': 'ہ', '्': '', '़': '', '।': '۔',
+};
+const toDeva = (ch) => {
+  const c = ch.codePointAt(0);
+  return c >= 0x0980 && c < 0x0b00 ? String.fromCodePoint(0x0900 + ((c - 0x0900) % 0x80)) : ch;
+};
+function urduSpelling(word) {
+  const deva = [...word].map(toDeva).join('').normalize('NFC');
+  let out = '';
+  for (const ch of deva) {
+    const c = ch.codePointAt(0);
+    if (c >= 0x0966 && c <= 0x096f) out += String(c - 0x0966); // Devanagari digits
+    else if (c >= 0x0900 && c <= 0x0dff) out += DEVA[ch] ?? DEVA[ch.normalize('NFD')[0]] ?? '';
+    else out += ch;
+  }
+  // inside a word Urdu writes ی / ن, at the end ے / ں
+  return out.replace(/ے(?=[\u0600-\u06FF])/g, 'ی').replace(/ں(?=[\u0600-\u06FF])/g, 'ن');
+}
+/** Replace every word written in Hindi/Bengali letters with its Urdu-letter spelling. */
+export function toUrduScript(text) {
+  return String(text ?? '').replace(/\S+/g, (w) => (FOREIGN_SCRIPT.test(w) ? urduSpelling(w) : w));
+}
+/** Same for every Urdu field of a normalised analysis. */
+export function fixForeignScript(a) {
+  const fix = toUrduScript;
+  return {
+    ...a,
+    summary_ur: fix(a.summary_ur),
+    keyPoints_ur: a.keyPoints_ur.map(fix),
+    actions_ur: a.actions_ur.map(fix),
+    keyFacts: a.keyFacts.map((f) => ({ ...f, label_ur: fix(f.label_ur) })),
+    difficultTerms: a.difficultTerms.map((t) => ({ ...t, meaning_ur: fix(t.meaning_ur) })),
+  };
+}
+
 /** Make sure every field the UI expects exists, whatever the model returned. */
 export function normalizeAnalysis(a = {}) {
   const urgency = ['low', 'medium', 'high'].includes(str(a.urgency).toLowerCase())
@@ -168,6 +225,10 @@ export function normalizeAnalysis(a = {}) {
     documentType: str(a.documentType) || 'Official document',
     language: str(a.language) || 'English',
     urgency,
+    keyFacts: arr(a.keyFacts)
+      .map((f) => ({ label_en: str(f?.label_en || f?.label), label_ur: str(f?.label_ur), value: str(f?.value) }))
+      .filter((f) => f.value && (f.label_en || f.label_ur))
+      .slice(0, 12),
     summary_en: str(a.summary_en),
     summary_ur: str(a.summary_ur),
     keyPoints_en: arr(a.keyPoints_en).map(str),

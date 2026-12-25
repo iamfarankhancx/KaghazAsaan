@@ -43,7 +43,7 @@ const md = [
   '# Test Cases – KaghazAsaan',
   '',
   `End-to-end tests were executed automatically on **${new Date(e2e.ranAt).toLocaleString('en-GB')}** in headless **${e2e.browser.replace('.exe', '')}** with \`npm run test:e2e\`.`,
-  'AI test cases (TC13–TC16) use a local mock server that answers exactly like the Google Gemini API, so they run without a key or quota.',
+  'AI test cases (TC13–TC16, TC19, TC20) use a local mock server that answers exactly like the Google Gemini API, so they run without a key or quota.',
   '',
   `**Result: ${e2ePass}/${e2e.results.length} end-to-end test cases passed · ${unitPass}/${unit.length} unit tests passed.**`,
   '',
@@ -214,9 +214,9 @@ explanation with an action list.</p>
 <h3>5.2 Functional requirements</h3>
 <table><tr><th>ID</th><th>Requirement</th><th>Module</th></tr>
 <tr><td>FR-1</td><td>Accept PDF, JPG, PNG, WEBP, TXT (≤ 15 MB) by drag &amp; drop / file picker, and pasted text</td><td>M1</td></tr>
-<tr><td>FR-2</td><td>Extract text from digital PDFs (pdf.js); OCR scanned pages and photos (Tesseract.js, English/Urdu/both) with progress</td><td>M1</td></tr>
+<tr><td>FR-2</td><td>Extract text from digital PDFs (pdf.js); read scanned pages and photos with Gemini Vision (Auto, when a key is set) or Tesseract.js (English/Urdu/both), with progress and automatic fallback</td><td>M1</td></tr>
 <tr><td>FR-3</td><td>View and correct extracted text and re-analyse</td><td>M1</td></tr>
-<tr><td>FR-4</td><td>Generate a plain-language summary, key points and next steps in English and Urdu (Gemini, Groq fallback)</td><td>M2</td></tr>
+<tr><td>FR-4</td><td>Identify the document type and show its most important facts (“At a glance”), then a plain-language summary, key points and next steps in English and Urdu (Gemini, Groq fallback)</td><td>M2</td></tr>
 <tr><td>FR-5</td><td>Read the summary aloud (Web Speech API)</td><td>M2</td></tr>
 <tr><td>FR-6</td><td>Extract dates (deadline flag, days remaining), amounts, parties and duties; highlight them in the text</td><td>M3</td></tr>
 <tr><td>FR-7</td><td>Download a calendar reminder (.ics) for a deadline</td><td>M3</td></tr>
@@ -229,7 +229,7 @@ explanation with an action list.</p>
 <table><tr><th>ID</th><th>Category</th><th>Requirement</th></tr>
 <tr><td>NFR-1</td><td>Cost</td><td>Zero cost: free tiers and open-source libraries only; no credit card</td></tr>
 <tr><td>NFR-2</td><td>Security</td><td>API keys only in <code>server/.env</code> (git-ignored), never sent to the browser; <code>.env.example</code> provided</td></tr>
-<tr><td>NFR-3</td><td>Privacy</td><td>OCR runs in the browser; only extracted text goes to the AI; history stays in the user's browser</td></tr>
+<tr><td>NFR-3</td><td>Privacy</td><td>Digital PDFs are read in the browser; scans and photos go to Gemini Vision only when an AI key is set (choosing the Tesseract engine keeps OCR fully in the browser); history stays in the user's browser</td></tr>
 <tr><td>NFR-4</td><td>Usability</td><td>Bilingual UI with correct right-to-left Urdu (Nastaliq font); summary in 3 clicks</td></tr>
 <tr><td>NFR-5</td><td>Performance</td><td>Digital PDF text &lt; 2 s; AI summary normally &lt; 15 s; repeated documents served from cache instantly</td></tr>
 <tr><td>NFR-6</td><td>Reliability</td><td>No crash on missing key, wrong key or free-limit (HTTP 429): fallback to Groq, cache, demo or offline with a clear message</td></tr>
@@ -251,7 +251,7 @@ ${img('diagrams/use-case.png', 'Figure 1 – Use case diagram of KaghazAsaan')}
 <p>KaghazAsaan uses a simple three-tier architecture:</p>
 <ol>
 <li><b>Browser (React + Vite + Tailwind CSS).</b> All screens, OCR (pdf.js and Tesseract.js), rule-based extraction and highlighting,
-PDF export (jsPDF), speech (Web Speech API) and storage (localStorage) run here. Documents never leave the laptop as images unless the user selects Gemini Vision OCR.</li>
+PDF export (jsPDF), speech (Web Speech API) and storage (localStorage) run here. With an AI key, scanned pages and photos are read by Gemini Vision through the server (OCR engine <i>Auto</i>); with the <i>Tesseract</i> engine no image leaves the laptop.</li>
 <li><b>Node.js + Express API.</b> A thin server that holds the API keys in <code>.env</code>, builds the prompts, calls the AI providers in
 order (Gemini → Groq), parses and normalises the JSON, and caches results. Endpoints: <code>/api/health</code>, <code>/api/analyze</code>, <code>/api/chat</code>, <code>/api/ocr</code>.</li>
 <li><b>Free cloud AI.</b> Google Gemini (<code>gemini-3.5-flash-lite</code>) is the primary model; Groq (<code>llama-3.3-70b-versatile</code>) is an optional fallback.</li>
@@ -296,7 +296,10 @@ ${img('screenshots/01-home.png', 'Figure 3 – Home screen', '92%')}
 
 <h3>Module 1 – PDF/image upload and OCR</h3>
 <p><code>ocr.js</code> reads digital PDFs page by page with pdf.js. If a page contains fewer than 40 characters of text it is treated as
-scanned: it is rendered at 2.2× resolution and passed to Tesseract.js (or Gemini Vision). Images are OCR'd directly. A progress screen
+scanned: it is rendered at 2.2× resolution and read. With the default engine <i>Auto</i> this is done by Gemini Vision when an AI key is
+set (much better for mixed Urdu/English, stamps and phone photos); if Gemini fails, or there is no key, Tesseract.js reads it in the
+browser. PDF pages whose text layer contains Urdu are also re-read with Gemini Vision, because Urdu in PDF text layers often comes out in
+the wrong order. Images are read directly. A progress screen
 shows each stage. The extracted text is displayed with colour highlights (blue = date, green = amount, yellow = duty/deadline word,
 purple = party) and can be edited and re-analysed if OCR made mistakes.</p>
 ${img('screenshots/09-ocr-image.png', 'Figure 4 – A phone photo of a notice read by Tesseract.js OCR in the browser (offline analysis shown, no API key)', '92%')}
@@ -304,8 +307,11 @@ ${img('screenshots/09-ocr-image.png', 'Figure 4 – A phone photo of a notice re
 <h3>Module 2 – Plain-language summary in Urdu and English</h3>
 <p>The server sends the text to Gemini with a system prompt that requires simple language (class-6 level English, everyday Urdu in
 Urdu script), only facts from the document, and a fixed JSON schema (summary, key points, actions, dates, amounts, parties, duties,
-difficult terms). The Summary tab shows an urgency banner, the explanation, key points and numbered next steps, with English / Urdu /
-Both toggles, a Listen button and Copy. Dates inside Urdu text are marked left-to-right so they never appear reversed.</p>
+difficult terms, and <b>key facts</b>). The prompt first makes the model decide what the document is and lists, per type, what matters
+to the reader (roll number slip: roll number, test date, reporting time, centre, what to bring; utility bill: due date, amount within and
+after the due date, late surcharge; challan, notice, agreement …), and tells it to skip boilerplate. The Summary tab shows an urgency
+banner, an <b>“At a glance”</b> card with these facts (English and Urdu labels), one simple paragraph in English and Urdu side by side,
+key points and numbered next steps, with English / Urdu / Both toggles, a Listen button and Copy. Dates inside Urdu text are marked left-to-right so they never appear reversed.</p>
 ${img('screenshots/02-summary-en.png', 'Figure 5 – Plain-English summary next to the highlighted original', '92%')}
 ${img('screenshots/03-summary-ur.png', 'Figure 6 – The same summary in simple Urdu (Nastaliq, right-to-left)', '92%')}
 
@@ -361,7 +367,25 @@ after "Rs." (fixed with an abbreviation rule), and dates inside Urdu text were d
 (fixed by marking numbers left-to-right; verified with pixel matching).</li>
 <li>The PDF export originally failed on Tailwind's <code>oklch()</code> colours with html2canvas; it was replaced by html-to-image and a canvas Urdu renderer.</li>
 <li>Tesseract.js read the printed English notice photo correctly (amount 18,450 and date 05-01-2027 found). OCR of Urdu documents is slower and less accurate; Gemini Vision is offered for those.</li>
+<li>Tesseract.js reads a page as one text block by default, which mixed up the columns of bill tables. Switching it to automatic page
+layout (page segmentation mode 3) made the gas and electricity bills readable without AI (due date, amount and fine all found).</li>
+<li>The AI sometimes wrote an Urdu word in Hindi or Bengali letters (e.g. "टेस्टिंग"). The server now asks once more and, if needed,
+spells such words with Urdu letters (ٹیسٹنگ), so the Urdu summary always shows only Urdu script.</li>
 </ul>
+<h3>10.4 Live testing with real-style documents</h3>
+<p>Besides the automated tests, the app was run by hand with a real free Gemini key (model <code>gemini-3.5-flash-lite</code>) on seven
+realistic, fictional documents: a roll number slip (clear image and a rotated, blurred phone photo), a gas bill, a scanned electricity
+bill PDF, a bank letter PDF (English + Urdu), an Urdu notice and a pasted fee challan. For every document the <i>At a glance</i> card showed
+the facts a reader needs, and the one-paragraph English and Urdu summaries explained them in simple words. Each document took 5 to 11 seconds.</p>
+<table><tr><th>Document</th><th>Main facts shown (AI)</th><th>Without AI (offline)</th></tr>
+<tr><td>Roll number slip / phone photo</td><td>Roll no 4410237, test 17-01-2027, reporting 08:30 AM, test 09:30–11:00 AM, centre address</td><td>Same 7 facts found (clear image)</td></tr>
+<tr><td>Gas bill</td><td>Due 12-01-2027, pay Rs. 4,860; after due date Rs. 5,346 (fine Rs. 486)</td><td>Same facts found</td></tr>
+<tr><td>Scanned electricity bill</td><td>Due 15-01-2027, Rs. 9,230 / Rs. 10,153, reference no., 412 units</td><td>Same facts found</td></tr>
+<tr><td>Urdu notice</td><td>Remove goods by 27-12-2026 or Rs. 5,000 fine</td><td>Deadline and fine found</td></tr>
+<tr><td>Bank letter / fee challan</td><td>Deadline 31-01-2027 and documents needed / Rs. 45,500 by 10-01-2027</td><td>Not tested offline</td></tr>
+</table>
+<p>The chat answered follow-up questions correctly, including Roman Urdu ones such as <i>"Agar main 15 January ko bill doon to kitne paise
+lagenge?"</i> (answer: after the due date, Rs. 5,346).</p>
 </section>
 
 <section class="chapter">
@@ -372,7 +396,7 @@ after "Rs." (fixed with an abbreviation rule), and dates inside Urdu text were d
 <li>AI features and the first OCR model download need internet; without it only Demo/offline mode works.</li>
 <li>Tesseract OCR quality drops on blurred, skewed or handwritten documents and on Urdu Nastaliq print.</li>
 <li>Very long documents are cut to the first 30,000 characters (PDFs to 15 pages) to stay inside free-tier limits.</li>
-<li>Offline mode cannot produce an Urdu summary; Urdu text-to-speech depends on voices installed in the browser.</li>
+<li>Offline mode only lists the main labelled facts (roll no, dates, amounts) in English and Urdu; a full simple explanation needs the AI. Urdu text-to-speech depends on voices installed in the browser.</li>
 <li>History is stored only in one browser; there are no user accounts or cloud sync.</li>
 </ul>
 <h2>12. Future Work</h2>

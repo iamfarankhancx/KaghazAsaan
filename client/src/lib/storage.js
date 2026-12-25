@@ -1,7 +1,7 @@
 // localStorage helpers: document history + analysis cache (saves free API quota).
 const HISTORY_KEY = 'kaghazasaan.history.v1';
-const CACHE_KEY = 'kaghazasaan.cache.v1';
-const SETTINGS_KEY = 'kaghazasaan.settings.v1';
+const CACHE_KEY = 'kaghazasaan.cache.v2';
+const SETTINGS_KEY = 'kaghazasaan.settings.v2';
 const MAX_HISTORY = 15;
 const MAX_CACHE = 25;
 
@@ -75,7 +75,7 @@ export const history = {
 
 export const settings = {
   get() {
-    return { demoMode: false, ocrLang: 'both', ocrEngine: 'tesseract', ...read(SETTINGS_KEY, {}) };
+    return { demoMode: false, ocrLang: 'auto', ocrEngine: 'auto', ...read(SETTINGS_KEY, {}) };
   },
   set(s) {
     write(SETTINGS_KEY, s);

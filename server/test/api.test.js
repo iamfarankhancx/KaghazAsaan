@@ -157,3 +157,47 @@ test('provider order respects AI_PROVIDER=groq', () => {
   assert.deepEqual(configuredProviders({ AI_PROVIDER: 'groq', GEMINI_API_KEY: 'a', GROQ_API_KEY: 'b' }), ['groq', 'gemini']);
   assert.deepEqual(configuredProviders({ GEMINI_API_KEY: 'a' }), ['gemini']);
 });
+
+test('normalizeAnalysis keeps valid key facts and drops empty ones', () => {
+  const a = normalizeAnalysis({
+    keyFacts: [
+      { label_en: 'Roll number', label_ur: 'رول نمبر', value: '4410237' },
+      { label: 'Due date', value: '12-01-2027' },
+      { label_en: 'Empty', value: '' },
+      'garbage',
+    ],
+  });
+  assert.deepEqual(a.keyFacts, [
+    { label_en: 'Roll number', label_ur: 'رول نمبر', value: '4410237' },
+    { label_en: 'Due date', label_ur: '', value: '12-01-2027' },
+  ]);
+});
+
+test('Urdu text with Hindi/Bengali letters is generated again once', async () => {
+  let n = 0;
+  const bad = { ...sampleAnalysis, summary_ur: 'یہ ساتویں सेमेस्टर کا فیس چالان ہے۔' };
+  const good = { ...sampleAnalysis, summary_ur: 'یہ ساتویں سمسٹر کا فیس چالان ہے۔' };
+  const fetchImpl = async () => ({
+    ok: true, status: 200,
+    text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(++n === 1 ? bad : good) }] } }] }),
+  });
+  const { server, url } = await start(createApp({ env: { GEMINI_API_KEY: 'a' }, fetchImpl }));
+  const r = await (await fetch(`${url}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: DOC }) })).json();
+  assert.equal(n, 2);
+  assert.equal(r.analysis.summary_ur, good.summary_ur);
+  server.close();
+});
+
+test('if the model keeps using Hindi letters, those words are spelled with Urdu letters', async () => {
+  let n = 0;
+  const bad = { ...sampleAnalysis, summary_ur: 'یہ نیشنل टेस्टिंग بورڈ کی سلپ ہے۔' };
+  const fetchImpl = async () => ({
+    ok: true, status: 200,
+    text: async () => { n++; return JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(bad) }] } }] }); },
+  });
+  const { server, url } = await start(createApp({ env: { GEMINI_API_KEY: 'a' }, fetchImpl }));
+  const r = await (await fetch(`${url}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: DOC }) })).json();
+  assert.equal(n, 2);
+  assert.equal(r.analysis.summary_ur, 'یہ نیشنل ٹیسٹنگ بورڈ کی سلپ ہے۔');
+  server.close();
+});

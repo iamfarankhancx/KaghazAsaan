@@ -20,8 +20,8 @@
 
 | # | Module | How it works |
 |---|---|---|
-| 1 | **PDF / image upload and OCR** | Drag & drop a PDF, JPG, PNG or WEBP. Digital PDFs are read with **pdf.js**. Scanned pages and photos are OCR'd **in the browser** with **Tesseract.js** (English, Urdu or both). Optional **Gemini Vision** OCR for difficult Urdu scans. OCR text can be corrected and re-analysed. |
-| 2 | **Plain-language summary in Urdu and English** | **Google Gemini** (free tier), with **Groq / Llama 3.3** as a fallback, returns a simple summary, key points and "what you should do" steps in English and Urdu. A **Listen** button reads it aloud (Web Speech API). |
+| 1 | **PDF / image upload and OCR** | Drag & drop a PDF, JPG, PNG or WEBP. Digital PDFs are read with **pdf.js**. Scanned pages and photos are read with **Gemini Vision** when the AI key is set (OCR engine **Auto** – best for mixed Urdu/English, stamps and phone photos), otherwise **in the browser** with **Tesseract.js** (English, Urdu or both); if Gemini fails it falls back to Tesseract automatically. OCR text can be corrected and re-analysed. |
+| 2 | **Plain-language summary in Urdu and English** | **Google Gemini** (free tier), with **Groq / Llama 3.3** as a fallback, first works out what the document is (bill, roll number slip, notice, challan, agreement …) and shows the facts that matter most in an **"At a glance"** card (e.g. roll number, test date, reporting time and centre – or due date, amount, amount after due date and late fine), then one simple paragraph in English **and** Urdu (shown side by side), key points and "what you should do" steps. A **Listen** button reads it aloud (Web Speech API). |
 | 3 | **Key information extraction** | Dates and deadlines (with a "in 11 days" countdown and a calendar reminder `.ics`), amounts, parties, and duties (who must do what, and by when). A rule-based scanner also highlights dates, amounts and duty words in the document text and cross-checks the AI. |
 | 4 | **Question-answer chat** | Ask in English, Urdu or Roman Urdu (typed, or spoken with the mic). Answers come only from the document. |
 | 5 | **Export summary as PDF** | One click gives an A4 PDF (**jsPDF**) with the summary in English and/or Urdu, key info and optionally the chat. A `.txt` download and Print are also available. |
@@ -76,17 +76,24 @@ This one command installs both the `client` and the `server` (npm workspaces).
 2. Copy `server/.env.example` to `server/.env`:
    - Windows: `copy server\.env.example server\.env`
    - macOS/Linux: `cp server/.env.example server/.env`
-3. Open `server/.env` and paste the key: `GEMINI_API_KEY=your_key_here`
-4. *(Optional)* also add a free Groq key from <https://console.groq.com/keys> as `GROQ_API_KEY=` for automatic fallback.
+3. Open `server/.env` and paste the key right after the `=` (no spaces, no quotes): `GEMINI_API_KEY=your_key_here`
+   (Google keys start with `AIza…` or `AQ.…`).
+4. *(Optional)* a free Groq key from <https://console.groq.com/keys> (starts with `gsk_`) can go in `GROQ_API_KEY=` for
+   automatic fallback. **Do not put the Gemini key there** – leave it empty if you have no Groq key.
+5. Keep `GEMINI_MODEL=gemini-3.5-flash-lite`. If Google ever retires it (error "model not found or retired"),
+   put any current free model name from Google AI Studio there.
 
 > Without a key the app still runs: the sample documents work in **Demo mode**, and your own documents get a
-> basic **offline** analysis (rule-based extraction and an extractive summary, no Urdu).
+> basic **offline** analysis (the type of document, key facts such as roll number, due date and amounts found with
+> patterns, and a short note in English and Urdu).
 
 ### 5. Run
 ```bash
 npm run dev
 ```
 Then open **<http://localhost:5173>**. The API server runs on port 5000 (the React app proxies `/api` to it).
+In the terminal, `AI providers: gemini` means your key was found; the header of the app then shows **AI: Gemini**.
+After changing `server/.env`, stop with **Ctrl + C** and run `npm run dev` again.
 
 ### 6. Try it
 - Click a **sample document** (or switch on **Demo mode** first for guaranteed offline results), or
@@ -98,8 +105,8 @@ Then open **<http://localhost:5173>**. The API server runs on port 5000 (the Rea
 ## Tests
 
 ```bash
-npm test               # unit tests: client (Vitest, 15 tests) + server (node:test, 13 tests)
-npm run test:e2e       # 18 end-to-end tests in headless Edge/Chrome (also refreshes docs/screenshots)
+npm test               # unit tests: client (Vitest, 22 tests) + server (node:test, 16 tests)
+npm run test:e2e       # 20 end-to-end tests in headless Edge/Chrome (own ports 5200/5373, never uses your real key)
 ```
 The end-to-end tests start the real app. AI test cases use a local **mock Gemini** server that answers in the same
 format as Google's API, so they run without a key and without using quota. Results are written to

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Bidi from './Bidi.jsx';
+import { RichText, plainText } from './Bidi.jsx';
 import { Send, Mic, Bot, User, Volume2, LoaderCircle, Trash2 } from 'lucide-react';
 import { Button, Badge, Segmented } from './ui.jsx';
 import { canListen, listen, speak } from '../lib/speech.js';
@@ -49,11 +49,11 @@ export default function ChatTab({ messages, onAsk, onClear, busy, sample }) {
               {m.role === 'user' ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
             </span>
             <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === 'user' ? 'bg-slate-800 text-white' : m.error ? 'bg-red-50 text-red-800' : 'bg-slate-100 text-slate-800'}`}>
-              <p className={`whitespace-pre-wrap ${isUrdu(m.content) ? 'urdu text-[15px]' : ''}`}><Bidi text={m.content} /></p>
+              <p className={`whitespace-pre-wrap ${isUrdu(m.content) ? 'urdu text-[15px]' : ''}`}><RichText text={m.content} /></p>
               {m.role === 'assistant' && !m.error && (
                 <div className="mt-1.5 flex items-center gap-2">
                   {m.provider && <Badge tone={m.provider === 'offline' ? 'medium' : 'brand'}>{PROVIDER[m.provider] || m.provider}</Badge>}
-                  <button onClick={() => speak(m.content, isUrdu(m.content) ? 'ur' : 'en')} className="text-slate-400 hover:text-brand-700" aria-label="Read aloud"><Volume2 className="h-3.5 w-3.5" /></button>
+                  <button onClick={() => speak(plainText(m.content), isUrdu(m.content) ? 'ur' : 'en')} className="text-slate-400 hover:text-brand-700" aria-label="Read aloud"><Volume2 className="h-3.5 w-3.5" /></button>
                 </div>
               )}
             </div>

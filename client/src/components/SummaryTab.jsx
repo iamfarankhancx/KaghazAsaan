@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Bidi from './Bidi.jsx';
-import { Volume2, Square, Copy, Check, ListChecks, Sparkles, TriangleAlert, BookOpen } from 'lucide-react';
+import { Volume2, Square, Copy, Check, ListChecks, Sparkles, TriangleAlert, BookOpen, ClipboardList } from 'lucide-react';
 import { Button, Segmented, Notice, Badge } from './ui.jsx';
 import { speak, stopSpeaking, canSpeak, hasVoiceFor } from '../lib/speech.js';
 
@@ -79,8 +79,32 @@ function Section({ lang, analysis }) {
   );
 }
 
+/** The few facts that matter most (roll number, test date, due date, amount ...), shown first. */
+function KeyFacts({ facts, lang }) {
+  if (!facts?.length) return null;
+  return (
+    <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-4" data-testid="key-facts">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-brand-800">
+        <ClipboardList className="h-4 w-4" /> <span className="uppercase tracking-wide">At a glance</span>
+        <span className="text-brand-300">·</span><span className="urdu-inline font-normal" dir="rtl">ایک نظر میں</span>
+      </h3>
+      <dl className="grid gap-2 sm:grid-cols-2">
+        {facts.map((f, i) => (
+          <div key={i} className="min-w-0 rounded-lg bg-white px-3 py-2 shadow-sm ring-1 ring-brand-100">
+            <dt className="flex flex-wrap items-baseline justify-between gap-x-2 text-[11px] font-semibold text-slate-500">
+              {lang !== 'ur' && <span className="uppercase tracking-wide">{f.label_en}</span>}
+              {lang !== 'en' && f.label_ur && <span className="urdu-inline text-[13px] font-normal text-brand-800" dir="rtl">{f.label_ur}</span>}
+            </dt>
+            <dd className="mt-0.5 break-words text-[15px] font-semibold text-slate-900" dir="auto"><Bidi text={f.value} /></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export default function SummaryTab({ analysis }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState('both');
   const u = URGENCY[analysis.urgency] || URGENCY.medium;
   return (
     <div className="space-y-4">
@@ -97,6 +121,7 @@ export default function SummaryTab({ analysis }) {
         />
         {analysis.offline && <Badge tone="medium">Offline basic mode</Badge>}
       </div>
+      <KeyFacts facts={analysis.keyFacts} lang={lang} />
       {lang === 'both' ? (
         <div className="grid gap-6 xl:grid-cols-2">
           <Section lang="en" analysis={analysis} />

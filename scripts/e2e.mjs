@@ -11,6 +11,12 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Own ports, so the tests can run while "npm run dev" (5000/5173) is open.
+const API_PORT = process.env.E2E_API_PORT || '5200';
+const WEB_PORT = process.env.E2E_WEB_PORT || '5373';
+const WEB = `http://127.0.0.1:${WEB_PORT}`;
+// Never load the developer's real server/.env (real key) during tests.
+const NO_DOTENV = path.join(ROOT, 'docs', '.e2e-no-such.env');
 const SHOTS = path.join(ROOT, 'docs', 'screenshots');
 const DOWNLOADS = path.join(ROOT, 'docs', '.e2e-downloads');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -44,6 +50,10 @@ const MOCK_ANALYSIS = {
   parties: [{ name: 'City Water Board', role: 'Issuing office' }],
   duties: [{ who: 'Consumer', what: 'Pay water charges', deadline: '20-01-2027' }],
   difficultTerms: [],
+  keyFacts: [
+    { label_en: 'Amount to pay', label_ur: 'ادا کرنے والی رقم', value: 'Rs. 3,200/-' },
+    { label_en: 'Last date to pay', label_ur: 'آخری تاریخ', value: '20-01-2027' },
+  ],
 };
 const mockServer = http.createServer((req, res) => {
   let body = '';
@@ -81,13 +91,13 @@ let server;
 async function startServer(withAI) {
   if (server) { server.kill(); await new Promise((r) => setTimeout(r, 600)); }
   const env = withAI
-    ? { PORT: '5000', GEMINI_API_KEY: 'mock-key', GEMINI_BASE_URL: 'http://127.0.0.1:5099', GROQ_API_KEY: '' }
-    : { PORT: '5000', GEMINI_API_KEY: '', GROQ_API_KEY: '' };
+    ? { PORT: API_PORT, DOTENV_CONFIG_PATH: NO_DOTENV, GEMINI_API_KEY: 'mock-key', GEMINI_BASE_URL: 'http://127.0.0.1:5099', GROQ_API_KEY: '', AI_RETRY_MS: '0' }
+    : { PORT: API_PORT, DOTENV_CONFIG_PATH: NO_DOTENV, GEMINI_API_KEY: '', GROQ_API_KEY: '' };
   server = run(process.execPath, ['src/index.js'], path.join(ROOT, 'server'), env);
-  await waitFor('http://127.0.0.1:5000/api/health');
+  await waitFor(`http://127.0.0.1:${API_PORT}/api/health`);
 }
 const viteBin = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
-run(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', '5173', '--strictPort'], path.join(ROOT, 'client'));
+run(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', WEB_PORT, '--strictPort', '--bypass-lock'], path.join(ROOT, 'client'), { API_PORT });
 
 // ---------- test helpers ----------
 const results = [];
@@ -124,7 +134,7 @@ async function upload(file) {
 
 // ---------- run ----------
 await startServer(false);
-await waitFor('http://127.0.0.1:5173/');
+await waitFor(`${WEB}/`);
 const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-first-run', '--lang=en-US'] });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('  [browser error]', e.message.split('\n')[0]));
@@ -132,7 +142,7 @@ await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
 const cdp = await browser.target().createCDPSession();
 await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DOWNLOADS, eventsEnabled: true });
 
-await page.goto('http://127.0.0.1:5173/', { waitUntil: 'networkidle0' });
+await page.goto(`${WEB}/`, { waitUntil: 'networkidle0' });
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
@@ -262,9 +272,9 @@ await tc('TC10', 'Upload scanned PDF (no text layer → OCR fallback)', 'Upload 
   'App detects scanned page, runs OCR and shows the text', async () => {
     await upload('electricity-notice-scanned.pdf');
     const body = await page.evaluate(() => document.body.innerText);
-    assert(/OCR \(tesseract\)/.test(body), 'OCR fallback not used');
+    assert(/OCR \(Tesseract\.js\)/.test(body), 'OCR fallback not used');
     assert(/DISCONNECTION/i.test(await text('[data-testid=doc-text]')), 'text not read');
-    return 'Method shown as "OCR (tesseract)"; notice text extracted from the scanned page';
+    return 'Method shown as "OCR (Tesseract.js)"; notice text extracted from the scanned page';
   });
 
 await tc('TC11', 'Unsupported file type is rejected', 'Upload a .docx file',
@@ -293,7 +303,7 @@ await startServer(true);
 await page.reload({ waitUntil: 'networkidle0' });
 
 await tc('TC13', 'AI analysis through server (Gemini API format)', 'Start server with GEMINI key (mock endpoint), paste a water bill notice, click Explain',
-  'Server calls Gemini, returns JSON; UI shows "Source: Google Gemini" with English + Urdu summary', async () => {
+  'Server calls Gemini, returns JSON; UI shows "Source: Google Gemini", the key facts and English + Urdu summary', async () => {
     await page.waitForFunction(() => document.querySelector('[data-testid=ai-status]')?.innerText.includes('Gemini'));
     await clickText('[data-seg]', 'Paste text');
     await page.type('[data-testid=paste-input]', 'CITY WATER BOARD. Notice: Your water charges of Rs. 3,200/- are unpaid. You are directed to pay on or before 20-01-2027, failing which the connection shall be disconnected.');
@@ -301,10 +311,12 @@ await tc('TC13', 'AI analysis through server (Gemini API format)', 'Start server
     await page.waitForSelector('[data-testid=doc-title]');
     const body = await page.evaluate(() => document.body.innerText);
     assert(body.includes('Source: Google Gemini') && body.includes('MOCK-AI summary'), 'not AI');
+    const facts = await text('[data-testid=key-facts]');
+    assert(facts.includes('20-01-2027') && facts.includes('Rs. 3,200/-'), 'key facts missing');
     await page.click('[data-seg=both]');
     await sleep(400);
     await shot('13-ai-summary');
-    return 'Summary from provider "gemini" displayed in English and Urdu';
+    return 'Summary from provider "gemini" displayed in English and Urdu, with the "At a glance" key facts';
   });
 
 await tc('TC14', 'AI question-answer chat', 'Ask tab → "When is the last date?"',
@@ -382,6 +394,37 @@ await tc('TC18', 'Responsive layout on mobile', 'Open the app at 390×844 (phone
 await page.click('[data-seg=ur]').catch(() => {});
 await sleep(400);
 await shot('19-rent-urdu');
+
+// ----- added after the AI output improvements -----
+await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+if (await page.$eval('[data-testid=demo-toggle]', (e) => e.checked)) await page.click('[data-testid=demo-toggle]');
+
+await tc('TC19', 'AI unavailable – offline mode still shows the key facts', 'Mock Gemini returns 429; paste a roll number slip',
+  '"At a glance" shows roll number, test date and reporting time; summary is a short offline note, not the raw text', async () => {
+    mock.mode = '429';
+    await goHome();
+    await clickText('[data-seg]', 'Paste text');
+    await page.type('[data-testid=paste-input]', 'NATIONAL TESTING BOARD\nROLL NUMBER SLIP\nCandidate Name: Ali Raza\nRoll No: 4410237\nTest Date: 17-01-2027 (Sunday)\nReporting Time: 08:30 AM\nTest Centre: Govt. Boys High School No. 2, Mall Road, Rawalpindi\nUndertaking: I hereby solemnly declare that the information provided is true.');
+    await page.click('[data-testid=paste-submit]');
+    await page.waitForSelector('[data-testid=key-facts]');
+    const facts = await text('[data-testid=key-facts]');
+    const en = await text('[data-testid=summary-en]');
+    mock.mode = 'ok';
+    assert(facts.includes('4410237') && facts.includes('17-01-2027') && facts.includes('08:30 AM'), `facts: ${facts.slice(0, 120)}`);
+    assert(en.includes('Offline reading') && !en.includes('solemnly declare'), 'summary copies raw text');
+    await shot('20-offline-key-facts');
+    return 'Key facts: roll number 4410237, test date 17-01-2027, reporting time 08:30 AM; short offline summary in English and Urdu';
+  });
+
+await tc('TC20', 'Photo read with Gemini Vision (Auto OCR engine)', 'AI available; OCR engine "Auto"; upload samples/electricity-notice-photo.png',
+  'The picture is read by Gemini Vision through the server (method "OCR (Gemini Vision)") and then explained', async () => {
+    const before = mock.calls;
+    await upload('electricity-notice-photo.png');
+    const body = await page.evaluate(() => document.body.innerText);
+    assert(body.includes('OCR (Gemini Vision)'), 'vision not used');
+    assert(mock.calls - before >= 2, `calls ${mock.calls - before}`);
+    return `Method "OCR (Gemini Vision)"; ${mock.calls - before} Gemini calls (read picture + explain)`;
+  });
 
 await browser.close();
 for (const p of procs) p.kill();

@@ -66,7 +66,7 @@ export default function UploadPanel({ onFile, onText, settings, onSettings, visi
               <Segmented
                 value={settings.ocrLang}
                 onChange={(v) => onSettings({ ...settings, ocrLang: v })}
-                options={[{ value: 'eng', label: 'English' }, { value: 'urd', label: 'اردو', urdu: true }, { value: 'both', label: 'Both' }]}
+                options={[{ value: 'auto', label: 'Auto' }, { value: 'eng', label: 'English' }, { value: 'urd', label: 'اردو', urdu: true }, { value: 'both', label: 'Both' }]}
               />
             </div>
             <div>
@@ -75,6 +75,7 @@ export default function UploadPanel({ onFile, onText, settings, onSettings, visi
                 value={settings.ocrEngine}
                 onChange={(v) => onSettings({ ...settings, ocrEngine: v })}
                 options={[
+                  { value: 'auto', label: visionAvailable ? 'Auto (Gemini Vision)' : 'Auto' },
                   { value: 'tesseract', label: 'Tesseract (in browser)' },
                   ...(visionAvailable ? [{ value: 'gemini', label: 'Gemini Vision' }] : []),
                 ]}
