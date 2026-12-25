@@ -1,6 +1,6 @@
-// Builds the presentation from ONE slide spec into two files:
-//   docs/Presentation.pptx  (editable PowerPoint, pptxgenjs, theme + layouts + sections + speaker notes)
-//   docs/Presentation.pdf   (same slides rendered by Edge/Chrome from HTML, used for visual QA too)
+// Builds the presentation from ONE slide spec:
+//   docs/Presentation.pptx  (the presentation: editable PowerPoint, theme + layouts + sections + speaker notes)
+//   docs/slides/generated/  (HTML/PDF copy and preview images, only for checking the layout; not committed)
 // Usage: node scripts/build-slides.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,12 +114,12 @@ const add = (s) => slides.push(s);
 // 1 — Title
 add({
   layout: 'DARK', section: 'Introduction',
-  notes: 'Presenter: M. Faran Ishfaq. Introduce the group and the project. KaghazAsaan means "paper made easy". One sentence: upload any official letter and understand it in simple Urdu or English. Mention it is free and for understanding only, not legal advice.',
+  notes: 'Presenter: M. Faran Ishfaq. Say: "KaghazAsaan means paper made easy. You upload any official paper, like a bill or a roll number slip, and the app tells you the important things in simple English and simple Urdu." It is free. It is for understanding only, not legal advice.',
   els: [
     IMG(logoPng, 0.8, 1.15, 1.05, 1.05, { border: false, shadow: false }),
     T(0.8, 2.35, 7.2, 1.0, 'KaghazAsaan', { size: 54, bold: true, color: 'FFFFFF', font: 'head' }),
     await urdu('کاغذ آسان', 0.8, 3.3, 0.95, 'A7F3D0'),
-    T(0.8, 4.35, 7.0, 0.95, 'Official Document Simplifier — understand any official letter, notice or agreement in simple Urdu or English', { size: 20, color: 'FFFFFF' }),
+    T(0.8, 4.35, 7.0, 0.95, 'Upload any official paper. Understand it in simple English and Urdu.', { size: 22, color: 'FFFFFF' }),
     T(0.8, 5.65, 7.0, 0.7, 'Group 12 · Project B-10 · BS Software Engineering, 7th Semester', { size: 14, color: 'A7F3D0' }),
     R(8.55, 1.15, 4.0, 5.2, '065F46', { radius: 0.18 }),
     T(8.95, 1.45, 3.2, 0.5, 'Team', { size: 22, bold: true, color: 'FFFFFF' }),
@@ -132,255 +132,284 @@ add({
 
 // 2 — Problem
 add({
-  layout: 'CONTENT', section: 'Introduction', title: 'Official papers speak a language most people cannot read',
-  notes: 'Presenter: M. Faran Ishfaq. Explain the problem with the example on the right: a real-style disconnection notice sentence. People miss deadlines and pay surcharges because the important facts are hidden in legal English. Then show how the same sentence looks after KaghazAsaan.',
+  layout: 'CONTENT', section: 'Introduction', title: 'Official papers are hard to understand',
+  notes: 'Presenter: M. Faran Ishfaq. Many people cannot read difficult English. The last date and the amount are hidden in long sentences. If you miss the date, you pay a fine or your gas or electricity is cut. On the right: the same sentence before and after our app.',
   els: [
     ...(await Promise.all([
-      ['Scale', 'Difficult legal English', '"hereinafter", "failing which", "without prejudice" …'],
-      ['CalendarClock', 'Hidden deadlines and amounts', 'Due dates, surcharges and penalties are buried in long paragraphs.'],
-      ['TriangleAlert', 'Costly mistakes', 'Missed dates mean disconnection, tax penalties or a lost security deposit.'],
+      ['Scale', 'Difficult words', 'Words like "hereinafter" and "failing which".'],
+      ['CalendarClock', 'Hidden dates and money', 'The last date and the amount are lost in long sentences.'],
+      ['TriangleAlert', 'Mistakes cost money', 'Miss the date and you pay a fine, or your supply is cut.'],
     ].map(async ([ic, h, t], i) => [
       R(0.6, 1.45 + i * 1.75, 5.7, 1.5, 'background2', { radius: 0.12 }),
       ...(await iconTile(ic, 0.85, 1.72 + i * 1.75)),
       T(1.7, 1.66 + i * 1.75, 4.4, 0.42, h, { size: 18, bold: true, color: 'text2' }),
-      T(1.7, 2.08 + i * 1.75, 4.4, 0.72, t, { size: 14, color: '334155' }),
+      T(1.7, 2.08 + i * 1.75, 4.4, 0.72, t, { size: 15, color: '334155' }),
     ]))).flat(),
-    T(6.85, 1.45, 5.9, 0.36, 'BEFORE — what the notice says', { size: 12, bold: true, color: 'accent6' }),
+    T(6.85, 1.45, 5.9, 0.36, 'BEFORE — what the paper says', { size: 12, bold: true, color: 'accent6' }),
     R(6.85, 1.85, 5.9, 1.75, 'F1F5F9', { radius: 0.12 }),
     T(7.1, 2.0, 5.4, 1.45, '"You are hereby directed to clear the aforesaid outstanding amount on or before 05-01-2027, failing which the electricity supply to your premises shall be disconnected without any further notice."', { size: 15, italic: true, color: '334155', font: 'Cambria' }),
-    T(6.85, 3.85, 5.9, 0.36, 'AFTER — what KaghazAsaan says', { size: 12, bold: true, color: 'accent1' }),
+    T(6.85, 3.85, 5.9, 0.36, 'AFTER — what our app says', { size: 12, bold: true, color: 'accent1' }),
     R(6.85, 4.25, 5.9, 2.25, 'background2', { radius: 0.12, line: 'A7F3D0' }),
-    T(7.1, 4.4, 5.4, 0.85, 'Pay Rs. 18,450 by 5 January 2027, or your electricity will be cut without more warning.', { size: 17, bold: true, color: 'text2' }),
+    T(7.1, 4.4, 5.4, 0.85, 'Pay Rs. 18,450 by 5 January 2027, or your electricity will be cut.', { size: 18, bold: true, color: 'text2' }),
     await urdu('5 جنوری 2027 تک 18,450 روپے ادا کریں، ورنہ بجلی کاٹ دی جائے گی۔', 12.5, 5.4, 0.72, 'text2', { alignRight: true, maxW: 5.4 }),
   ],
 });
 
 // 3 — Solution
 add({
-  layout: 'CONTENT', section: 'Solution', title: 'KaghazAsaan turns a notice into a clear action list',
-  notes: 'Presenter: Haleema Niaz. Walk through the five modules from left to right – these are exactly the five modules required in the project brief. Then the three principles at the bottom: bilingual, zero cost, private.',
+  layout: 'CONTENT', section: 'Solution', title: 'What our app does, in 5 steps',
+  notes: 'Presenter: Haleema Niaz. Read the five steps from left to right. These are the five modules asked in the project brief. Then the three boxes: two languages, free, and safe.',
   els: [
     ...(await Promise.all([
-      ['ScanText', 'Upload & OCR', 'PDF or photo → text in the browser'],
-      ['Sparkles', 'Simple summary', 'Plain English + simple Urdu'],
-      ['CalendarClock', 'Key information', 'Dates, amounts, parties, duties'],
-      ['MessageCircle', 'Ask questions', 'Urdu, Roman Urdu or English'],
-      ['FileDown', 'Export PDF', 'Share or print the summary'],
+      ['ScanText', 'Upload', 'PDF, photo or text'],
+      ['Sparkles', 'Explain', 'Short, easy English and Urdu'],
+      ['CalendarClock', 'Key info', 'Dates, money, who does what'],
+      ['MessageCircle', 'Ask', 'In Urdu, Roman Urdu or English'],
+      ['FileDown', 'Save', 'Download as PDF'],
     ].map(async ([ic, h, t], i) => {
       const x = 0.6 + i * 2.5;
       return [
         ...(await iconTile(ic, x + 0.74, 1.6, 0.85)),
         T(x, 1.32, 0.5, 0.4, String(i + 1), { size: 14, bold: true, color: 'accent2' }),
-        T(x, 2.6, 2.3, 0.45, h, { size: 18, bold: true, color: 'text2', align: 'center' }),
-        T(x, 3.05, 2.3, 0.7, t, { size: 14, color: '334155', align: 'center' }),
+        T(x, 2.6, 2.3, 0.45, h, { size: 20, bold: true, color: 'text2', align: 'center' }),
+        T(x, 3.05, 2.3, 0.7, t, { size: 15, color: '334155', align: 'center' }),
         ...(i < 4 ? [T(x + 2.17, 1.78, 0.45, 0.5, '→', { size: 26, color: 'accent6', align: 'center' })] : []),
       ];
     }))).flat(),
     ...(await Promise.all([
-      ['Languages', 'Bilingual', 'Every explanation in English and in simple Urdu script (right-to-left, Nastaliq).'],
-      ['Wallet', 'Zero cost', 'Only free tiers and open-source libraries. No credit card anywhere.'],
-      ['ShieldCheck', 'Private & safe', 'OCR runs in your browser; API keys stay on the server in .env.'],
+      ['Languages', 'Two languages', 'Every answer in English and in Urdu.'],
+      ['Wallet', 'Free', 'Only free tools. No credit card.'],
+      ['ShieldCheck', 'Safe', 'The secret AI key stays on our server, never in the browser.'],
     ].map(async ([ic, h, t], i) => {
       const x = 0.6 + i * 4.1;
       return [
         R(x, 4.35, 3.85, 2.15, 'background2', { radius: 0.12 }),
         ...(await iconTile(ic, x + 0.25, 4.6, 0.55)),
         T(x + 0.95, 4.62, 2.7, 0.45, h, { size: 18, bold: true, color: 'text2' }),
-        T(x + 0.25, 5.3, 3.4, 1.05, t, { size: 14, color: '334155' }),
+        T(x + 0.25, 5.3, 3.4, 1.05, t, { size: 15, color: '334155' }),
       ];
     }))).flat(),
   ],
 });
 
-// 4 — Workspace
+// 4 — Example: roll number slip
 add({
-  layout: 'CONTENT', section: 'Solution', title: 'One screen: the original on the left, the explanation on the right',
-  notes: 'Presenter: Haleema Niaz. This is the main workspace (start the live demo here). Point at the colour highlights in the original text, the urgency banner and the four tabs. Mention that the source of every result is shown (Gemini, Groq, Demo or Offline).',
+  layout: 'CONTENT', section: 'Solution', title: 'Example 1: a roll number slip',
+  notes: 'Presenter: Haleema Niaz. This is a real result from our app with a test roll number slip. The "At a glance" box shows only what the student needs: roll number, test date, reporting time, test time and centre. Under it there is one short paragraph in English and one in Urdu. Unneeded text, like the long declaration, is skipped.',
   els: [
-    fit(asset('summary-en'), 0.6, 1.35, 8.6, 5.4, { align: 'left' }),
-    B(9.55, 1.4, 3.2, 5.3, [
-      'Highlights in the original: dates, amounts, duty words, parties',
-      'Urgency banner: low / medium / high',
-      'Four tabs: Summary · Key info · Ask · Export',
-      'Source of each result is shown: Gemini, Groq, Demo or Offline',
+    ...(await iconTile('ClipboardList', 0.6, 1.45, 0.62)),
+    T(1.4, 1.5, 4.9, 0.5, 'The main facts come first', { size: 20, bold: true, color: 'accent1' }),
+    B(0.6, 2.35, 5.3, 4.3, [
+      'Roll number',
+      'Test date and reporting time',
+      'Test time',
+      'Test centre address',
+      'Then one short paragraph in English and in Urdu',
+    ], { size: 17 }),
+    fit(asset('slip-glance'), 6.3, 1.35, 6.43, 5.45, { align: 'right' }),
+  ],
+});
+
+// 5 — Example: bill
+add({
+  layout: 'CONTENT', section: 'Solution', title: 'Example 2: a gas or electricity bill',
+  notes: 'Presenter: Haleema Niaz. A real result for a test gas bill. The app says what kind of bill it is, the due date, how much to pay before the due date, and how much after it (with the fine). The same works for electricity bills, fee challans and notices.',
+  els: [
+    ...(await iconTile('Receipt', 0.6, 1.45, 0.62)),
+    T(1.4, 1.5, 4.9, 0.5, 'Pay on time, pay less', { size: 20, bold: true, color: 'accent1' }),
+    B(0.6, 2.35, 5.3, 4.3, [
+      'Which bill it is (gas, electricity …)',
+      'Due date: 12-01-2027',
+      'Pay before the due date: Rs. 4,860',
+      'Pay after the due date: Rs. 5,346 (fine Rs. 486)',
+      'Works for challans and notices too',
+    ], { size: 17 }),
+    fit(asset('bill-glance'), 6.3, 1.35, 6.43, 5.45, { align: 'right' }),
+  ],
+});
+
+// 6 — Architecture
+add({
+  layout: 'CONTENT', section: 'Design', title: 'How it works: three parts',
+  notes: 'Presenter: M. Faran Ishfaq. Part 1 is the browser: the screen, reading PDFs and photos, making the PDF. Part 2 is our small server: it keeps the secret key and talks to the AI. Part 3 is the free Google Gemini AI; Groq is the backup. Only the text of the paper goes to the AI.',
+  els: [
+    fit(path.join(OUT, 'diagrams', 'architecture.png'), 0.6, 1.3, 8.6, 5.5, { align: 'left', shadow: false }),
+    B(9.5, 1.4, 3.25, 5.3, [
+      'Browser: the screen you use. It reads PDFs and photos.',
+      'Our server: keeps the secret key and talks to the AI.',
+      'AI: Google Gemini (free). Groq is the backup.',
+      'Only the text of the paper is sent to the AI.',
     ], { size: 15 }),
   ],
 });
 
-// 5 — Architecture
+// 7 — Use cases
 add({
-  layout: 'CONTENT', section: 'Design', title: 'Three tiers: browser, a small Express server, free cloud AI',
-  notes: 'Presenter: M. Faran Ishfaq. Browser does OCR, extraction, export and storage. The Express server only holds the keys, builds prompts and calls Gemini, with Groq as fallback. Only extracted text goes to the AI.',
-  els: [
-    fit(path.join(OUT, 'diagrams', 'architecture.png'), 0.6, 1.3, 8.6, 5.5, { align: 'left', shadow: false }),
-    B(9.5, 1.4, 3.25, 5.3, [
-      'Browser: React UI, pdf.js + Tesseract.js OCR, jsPDF export, Web Speech, localStorage',
-      'Express API: /analyze, /chat, /ocr, /health — keys in server/.env',
-      'AI: Gemini 3.5 Flash-Lite, automatic fallback to Groq Llama 3.3',
-      'Only extracted text is sent to the AI',
-    ], { size: 14 }),
-  ],
-});
-
-// 6 — Use cases
-add({
-  layout: 'CONTENT', section: 'Design', title: 'Use cases: one citizen, two supporting systems',
-  notes: 'Presenter: Fatima tu Zahra. Explain include vs extend: uploading always includes text extraction; listening, reminders, voice questions and txt/print are optional extensions. The AI API supports summary, key info and chat.',
+  layout: 'CONTENT', section: 'Design', title: 'Who uses it and what they can do',
+  notes: 'Presenter: Fatima tu Zahra. The user is anyone with an official paper. Upload always includes reading the text (include). Listening, reminders and voice questions are extra options (extend). The AI and the OCR tools are the helper systems.',
   els: [
     fit(path.join(OUT, 'diagrams', 'use-case.png'), 0.6, 1.3, 7.9, 5.5, { align: 'left', shadow: false }),
     B(8.85, 1.4, 3.9, 5.3, [
-      'Primary actor: citizen / user (consumer, tenant, taxpayer, student)',
-      'Supporting systems: Gemini/Groq AI API and Tesseract.js/pdf.js',
-      '«include»: upload always extracts text (OCR)',
-      '«extend»: listen, deadline reminder, voice question, .txt/print, correct OCR text',
-    ], { size: 14 }),
+      'User: anyone with an official paper (student, tenant, bill payer)',
+      'Main tasks: upload, read the summary, see key info, ask, save PDF',
+      'Extra options: listen, set a reminder, ask by voice',
+      'Helpers: the AI and the text reader (OCR)',
+    ], { size: 15 }),
   ],
 });
 
-// 7..11 — modules
+// 8..12 — modules
 async function moduleSlide(n, title, icon, heading, bullets, img, notes, imgW = 6.3) {
   add({
     layout: 'CONTENT', section: 'Modules', title, notes,
     els: [
       ...(await iconTile(icon, 0.6, 1.45, 0.62)),
       T(1.4, 1.5, 4.9, 0.5, `Module ${n} · ${heading}`, { size: 18, bold: true, color: 'accent1' }),
-      B(0.6, 2.3, 12.73 - imgW - 1.35, 4.4, bullets, { size: 16 }),
+      B(0.6, 2.3, 12.73 - imgW - 1.35, 4.4, bullets, { size: 17 }),
       fit(img, 13.33 - 0.6 - imgW, 1.35, imgW, 5.45, { align: 'right' }),
     ],
   });
 }
-await moduleSlide(1, 'Any PDF or photo becomes text, right in the browser', 'ScanText', 'Upload & OCR', [
-  'Digital PDF → pdf.js reads the text layer in under 2 seconds',
-  'Scanned page or phone photo → Tesseract.js OCR in English, Urdu or both',
-  'Optional Gemini Vision OCR for difficult Urdu scans',
-  'OCR text can be corrected and re-analysed',
-], asset('ocr'), 'Presenter: Haleema Niaz. Demo: upload samples/electricity-notice-photo.png. Show the progress screen, then the recognised text with highlights. Explain the scanned-page detection: fewer than 40 characters on a PDF page means it is a scan, so we render it and OCR it.', 7.0);
-await moduleSlide(2, 'Plain English and simple Urdu, side by side', 'Sparkles', 'Simple summary', [
-  'Gemini prompt: class-6 English, everyday Urdu, only facts from the document',
-  'Key points and numbered "what you should do" steps',
-  'English / اردو / Both toggle, Listen button (Web Speech API)',
-  'Urdu shown right-to-left in Nastaliq; dates never reversed',
-], asset('summary-ur'), 'Presenter: Fatima tu Zahra. Switch the toggle to Urdu and then Both. Mention the JSON schema the AI must follow, and the bug we found: dates inside Urdu text appeared reversed until we marked them left-to-right.', 5.5);
-await moduleSlide(3, 'Every date, amount, party and duty pulled out', 'CalendarClock', 'Key information', [
-  'Dates sorted on a timeline with deadline badges and a live countdown',
-  '"Add reminder" downloads a calendar event (.ics)',
-  'Amount cards, parties, and a who-must-do-what table',
-  'Rule-based scanner cross-checks the AI\'s dates and amounts',
-], asset('keyinfo'), 'Presenter: Fatima tu Zahra. Open the Key info tab. Point out "in 11 days" countdowns and the cross-check row at the bottom that comes from our own regular-expression extractor (extract.js), not from the AI.', 4.45);
-await moduleSlide(4, 'Ask in Urdu, Roman Urdu or English', 'MessageCircle', 'Question-answer chat', [
-  'Answers come only from the document; otherwise "not mentioned"',
-  'Last 8 messages kept as context for follow-up questions',
-  'Suggested questions and voice input (Urdu or English)',
-  'Legal questions → explains the document and suggests a lawyer',
-], asset('chat'), 'Presenter: Iqra Arooj. Ask "Kitni raqam deni hai?" and an Urdu question live. Then ask something not in the document to show it does not invent answers.', 5.5);
-await moduleSlide(5, 'One click to a shareable PDF', 'FileDown', 'Export summary as PDF', [
-  'A4 PDF made with jsPDF: summary, dates, amounts, parties, duties',
-  'English, Urdu or both; optional Q&A chat',
-  'Urdu drawn with the browser\'s text engine so letters join correctly',
-  'Also: .txt download and Print; disclaimer on every page',
-], asset('export'), 'Presenter: Iqra Arooj. Click Download PDF and open the file. Mention the problem we solved: html2canvas could not handle Tailwind oklch colours or Urdu shaping, so English blocks use html-to-image and Urdu blocks are drawn on a canvas.', 5.5);
+await moduleSlide(1, 'Upload a PDF, a photo or text', 'ScanText', 'Upload and read', [
+  'PDF with text: read directly, very fast',
+  'Photo or scanned page: Gemini Vision reads it',
+  'No AI key? Tesseract reads it in the browser',
+  'You can fix the text and check again',
+], asset('slip-workspace'), 'Presenter: Haleema Niaz. Demo: upload a photo of a roll number slip. On the left you see the text the app read, with dates and names coloured. If a PDF page has almost no text, it is a scan, so the app reads it like a photo.', 7.0);
+await moduleSlide(2, 'A short explanation in English and Urdu', 'Sparkles', 'Simple summary', [
+  'First it finds what kind of paper it is',
+  'Main facts in an "At a glance" box',
+  'One short paragraph in easy English and Urdu',
+  'Buttons: English, Urdu or Both, and Listen',
+], asset('summary-ur'), 'Presenter: Fatima tu Zahra. Switch between English, Urdu and Both. The AI must answer in a fixed format (JSON), so the screen always looks the same. Urdu is shown right-to-left, and dates are never reversed.', 5.5);
+await moduleSlide(3, 'All dates and amounts in one place', 'CalendarClock', 'Key information', [
+  'Dates on a timeline with "days left"',
+  'Add a reminder to your calendar',
+  'Amounts, people and who must do what',
+  'Our own checker double-checks the AI',
+], asset('keyinfo'), 'Presenter: Fatima tu Zahra. Open the Key info tab. Show "in 11 days". The last row comes from our own pattern checker (extract.js), not from the AI, so we can compare.', 4.45);
+await moduleSlide(4, 'Ask anything about your paper', 'MessageCircle', 'Questions and answers', [
+  'Ask in Urdu, Roman Urdu or English',
+  'Answers come only from your paper',
+  'If it is not in the paper, it says so',
+  'You can also speak your question',
+], asset('chat'), 'Presenter: Iqra Arooj. Ask "Kitni raqam deni hai?" live. Then ask something that is not in the paper, to show the app does not make up answers.', 5.5);
+await moduleSlide(5, 'Save and share as a PDF', 'FileDown', 'Export PDF', [
+  'One click makes an A4 PDF',
+  'English, Urdu or both',
+  'Also: text file and print',
+  'Every page says "not legal advice"',
+], asset('export'), 'Presenter: Iqra Arooj. Click Download PDF and open the file. Urdu letters are drawn by the browser so they join correctly.', 5.5);
 
-// 12 — Reliability
+// 13 — Reliability
 add({
-  layout: 'CONTENT', section: 'Quality', title: 'It keeps working when the free AI limit runs out',
-  notes: 'Presenter: M. Faran Ishfaq. Free tiers have daily limits (the brief asks for a demo mode). Walk through the chain: Gemini, then Groq, then cached result, then saved demo output, then offline rules. The user always gets an answer and a clear message.',
+  layout: 'CONTENT', section: 'Quality', title: 'It still works when the AI is not available',
+  notes: 'Presenter: M. Faran Ishfaq. Free AI has daily limits. So the app tries in order: Gemini, then Groq, then a saved result, then Demo mode, then offline reading. Offline reading still finds the roll number, due date and amount. The user always gets an answer and a clear message.',
   els: [
     ...(await Promise.all([
-      ['Sparkles', 'Gemini', 'primary AI', 'accent1'],
-      ['Bot', 'Groq', 'automatic fallback', 'accent3'],
-      ['Database', 'Cache', 'same text → no API call', 'accent6'],
-      ['FlaskConical', 'Demo mode', 'saved outputs', 'accent4'],
-      ['WifiOff', 'Offline rules', 'regex extraction + search', 'accent2'],
+      ['Sparkles', 'Gemini', 'main AI', 'accent1'],
+      ['Bot', 'Groq', 'backup AI', 'accent3'],
+      ['Database', 'Saved result', 'same paper, no new call', 'accent6'],
+      ['FlaskConical', 'Demo mode', 'ready-made examples', 'accent4'],
+      ['WifiOff', 'Offline', 'finds dates and amounts', 'accent2'],
     ].map(async ([ic, h, t, c], i) => {
       const x = 0.6 + i * 2.5;
       return [
         R(x, 1.45, 2.2, 2.2, 'FFFFFF', { radius: 0.14, line: 'CBD5E1' }),
         ...(await iconTile(ic, x + 0.78, 1.65, 0.64, c)),
         T(x + 0.1, 2.42, 2.0, 0.45, h, { size: 18, bold: true, color: 'text2', align: 'center' }),
-        T(x + 0.1, 2.88, 2.0, 0.65, t, { size: 13, color: '475569', align: 'center' }),
+        T(x + 0.1, 2.88, 2.0, 0.65, t, { size: 14, color: '475569', align: 'center' }),
         ...(i < 4 ? [T(x + 2.17, 2.2, 0.36, 0.5, '→', { size: 24, color: 'accent6', align: 'center' })] : []),
       ];
     }))).flat(),
     R(0.6, 4.05, 5.95, 2.6, 'background2', { radius: 0.12 }),
     ...(await iconTile('KeyRound', 0.85, 4.3, 0.55)),
-    T(1.55, 4.32, 4.8, 0.45, 'Keys stay secret', { size: 18, bold: true, color: 'text2' }),
-    B(0.85, 5.0, 5.5, 1.55, ['Keys only in server/.env (git-ignored)', '.env.example shared instead', 'The browser never sees a key'], { size: 14 }),
+    T(1.55, 4.32, 4.8, 0.45, 'The key stays secret', { size: 18, bold: true, color: 'text2' }),
+    B(0.85, 5.0, 5.5, 1.55, ['Key only in server/.env (not on GitHub)', 'We share .env.example instead', 'The browser never sees the key'], { size: 15 }),
     R(6.8, 4.05, 5.95, 2.6, 'background2', { radius: 0.12 }),
     ...(await iconTile('TriangleAlert', 7.05, 4.3, 0.55, 'accent2')),
-    T(7.75, 4.32, 4.8, 0.45, 'Friendly errors, no crashes', { size: 18, bold: true, color: 'text2' }),
-    B(7.05, 5.0, 5.5, 1.55, ['HTTP 429 → "free limit reached" + fallback', 'Wrong key, timeout or server offline → clear message', 'Tested automatically (TC16)'], { size: 14 }),
+    T(7.75, 4.32, 4.8, 0.45, 'Clear messages, no crash', { size: 18, bold: true, color: 'text2' }),
+    B(7.05, 5.0, 5.5, 1.55, ['Limit reached: says so and uses the backup', 'Wrong key or no internet: clear message', 'Hindi letters in Urdu are fixed'], { size: 15 }),
   ],
 });
 
-// 13 — Testing
+// 14 — Testing
 const e2e = JSON.parse(fs.readFileSync(path.join(OUT, 'test-results.json'), 'utf8'));
 const e2ePass = e2e.results.filter((r) => r.status === 'Pass').length;
 const unitCount = (fs.readFileSync(path.join(OUT, 'TEST_CASES.md'), 'utf8').match(/^\| U\d+ /gm) || []).length;
 const unitPass = (fs.readFileSync(path.join(OUT, 'TEST_CASES.md'), 'utf8').match(/^\| U\d+ .*\| Pass \|$/gm) || []).length;
-const pick = ['TC03', 'TC07', 'TC09', 'TC13', 'TC16'].map((id) => e2e.results.find((r) => r.id === id));
+const SIMPLE = {
+  TC03: 'Change the summary to Urdu',
+  TC09: 'Upload a photo of a notice and read its text',
+  TC13: 'Get the simple explanation from the AI',
+  TC16: 'Free AI limit is finished: the app still gives an answer',
+  TC19: 'No AI at all: roll number, date and time are still shown',
+  TC20: 'Read a photo with Gemini Vision',
+};
+const pick = ['TC03', 'TC09', 'TC13', 'TC16', 'TC19', 'TC20'].map((id) => e2e.results.find((r) => r.id === id));
 add({
-  layout: 'CONTENT', section: 'Quality', title: `All ${e2e.results.length} end-to-end and ${unitCount} unit tests pass`,
-  notes: `Presenter: Iqra Arooj. Tests are automated: npm test (unit) and npm run test:e2e (drives the real app in headless Edge, uploads real files, downloads the PDF). AI cases use a mock server with the same format as Gemini, so no quota is used. Two real bugs were found by tests: sentence splitting after "Rs." and reversed dates in Urdu. Full table is in the report and docs/TEST_CASES.md.`,
+  layout: 'CONTENT', section: 'Quality', title: 'We tested everything, and all tests pass',
+  notes: `Presenter: Iqra Arooj. "npm test" runs the small tests. "npm run test:e2e" opens the real app in a hidden browser and clicks like a user. AI tests use a fake Gemini server, so no free limit is used. We also tried 7 real-style papers (roll slip, bills, notice, challan, bank letter) with the real AI: all main facts were right.`,
   els: [
-    ...[[`${e2ePass}/${e2e.results.length}`, 'end-to-end test cases passed'], [`${unitPass}/${unitCount}`, 'unit tests passed'], ['2', 'real bugs found and fixed']].flatMap(([v, l], i) => [
+    ...[[`${e2ePass}/${e2e.results.length}`, 'full app tests passed'], [`${unitPass}/${unitCount}`, 'small code tests passed'], ['7', 'real-style papers checked']].flatMap(([v, l], i) => [
       R(0.6 + i * 4.1, 1.4, 3.85, 1.55, 'background2', { radius: 0.12 }),
       T(0.6 + i * 4.1, 1.5, 3.85, 0.85, v, { size: 40, bold: true, color: 'accent1', align: 'center' }),
-      T(0.6 + i * 4.1, 2.35, 3.85, 0.45, l, { size: 14, color: '334155', align: 'center' }),
+      T(0.6 + i * 4.1, 2.35, 3.85, 0.45, l, { size: 15, color: '334155', align: 'center' }),
     ]),
-    { type: 'table', x: 0.6, y: 3.25, w: 12.13, colW: [0.9, 3.4, 6.73, 1.1], size: 12,
-      rows: [['ID', 'Test case', 'Actual result', 'Result'], ...pick.map((r) => [r.id, r.title, r.actual.length > 95 ? r.actual.slice(0, 92) + '…' : r.actual, r.status])] },
+    { type: 'table', x: 0.6, y: 3.25, w: 12.13, colW: [1.1, 9.83, 1.2], size: 14,
+      rows: [['ID', 'What we tested', 'Result'], ...pick.map((r) => [r.id, SIMPLE[r.id] || r.title, r.status])] },
   ],
 });
 
-// 14 — Tech stack
+// 15 — Tech stack
 add({
-  layout: 'CONTENT', section: 'Quality', title: 'Built only with free, open tools',
-  notes: 'Presenter: Iqra Arooj. Everything is free: Gemini and Groq free tiers, and open-source libraries. Point out which run in the browser and which on the server.',
+  layout: 'CONTENT', section: 'Quality', title: 'Built only with free tools',
+  notes: 'Presenter: Iqra Arooj. Everything is free: Gemini and Groq free plans and open-source libraries. No credit card was used.',
   els: (await Promise.all([
-    ['Code', 'React + Vite + Tailwind', 'responsive UI'],
-    ['Server', 'Node.js + Express', 'API, keys in .env'],
-    ['Sparkles', 'Google Gemini API', 'summary, extraction, chat'],
-    ['Bot', 'Groq · Llama 3.3', 'automatic fallback'],
-    ['ScanText', 'Tesseract.js', 'OCR: English + Urdu'],
-    ['FileText', 'pdf.js', 'read PDFs'],
-    ['FileDown', 'jsPDF', 'export summary'],
-    ['Volume2', 'Web Speech API', 'listen + voice input'],
+    ['Code', 'React + Tailwind', 'the screens'],
+    ['Server', 'Node.js + Express', 'our small server'],
+    ['Sparkles', 'Google Gemini', 'the AI (free)'],
+    ['Bot', 'Groq', 'backup AI (free)'],
+    ['ScanText', 'Tesseract.js', 'reads photos'],
+    ['FileText', 'pdf.js', 'reads PDFs'],
+    ['FileDown', 'jsPDF', 'makes the PDF'],
+    ['Volume2', 'Web Speech', 'reads aloud, voice input'],
   ].map(async ([ic, h, t], i) => {
     const x = 0.6 + (i % 4) * 3.1, y = 1.45 + Math.floor(i / 4) * 2.65;
     return [
       R(x, y, 2.85, 2.35, 'background2', { radius: 0.12 }),
       ...(await iconTile(ic, x + 0.25, y + 0.28, 0.62)),
-      T(x + 0.25, y + 1.05, 2.45, 0.5, h, { size: 17, bold: true, color: 'text2' }),
-      T(x + 0.25, y + 1.55, 2.45, 0.6, t, { size: 14, color: '334155' }),
+      T(x + 0.25, y + 1.05, 2.45, 0.5, h, { size: 18, bold: true, color: 'text2' }),
+      T(x + 0.25, y + 1.55, 2.45, 0.6, t, { size: 15, color: '334155' }),
     ];
   }))).flat(),
 });
 
-// 15 — Limitations / future
+// 16 — Limitations / future
 add({
-  layout: 'CONTENT', section: 'Wrap-up', title: 'Honest limits, and where we go next',
-  notes: 'Presenter: Fatima tu Zahra. Be honest about limitations: AI can be wrong (so it is not legal advice), free limits, OCR on bad photos. Then future work: local AI with Ollama/WebLLM, better Urdu OCR, reply-letter drafts, mobile app with reminders.',
+  layout: 'CONTENT', section: 'Wrap-up', title: 'What it cannot do yet, and our next steps',
+  notes: 'Presenter: Fatima tu Zahra. Be honest: AI can be wrong, so always check the paper. Free plans have limits. Bad photos are hard to read. Next: AI that works without internet, better Urdu reading, a mobile app with reminders.',
   els: [
     R(0.6, 1.45, 5.95, 5.2, 'F1F5F9', { radius: 0.12 }),
     ...(await iconTile('TriangleAlert', 0.85, 1.7, 0.55, 'accent2')),
-    T(1.55, 1.72, 4.8, 0.45, 'Limitations', { size: 20, bold: true, color: 'text1' }),
-    B(0.85, 2.45, 5.5, 4.05, ['AI can make mistakes — not legal advice', 'Free tiers have daily request limits', 'Needs internet for AI and the first OCR model download', 'OCR is weaker on blurred, handwritten or Urdu print', 'Long documents cut to 30,000 characters / 15 pages'], { size: 15 }),
+    T(1.55, 1.72, 4.8, 0.45, 'Limits', { size: 20, bold: true, color: 'text1' }),
+    B(0.85, 2.45, 5.5, 4.05, ['AI can make mistakes: not legal advice', 'Free AI has a daily limit', 'Needs internet for the AI', 'Blurred or handwritten photos are hard', 'Very long papers: first 15 pages only'], { size: 16 }),
     R(6.8, 1.45, 5.95, 5.2, 'background2', { radius: 0.12 }),
     ...(await iconTile('Rocket', 7.05, 1.7, 0.55)),
-    T(7.75, 1.72, 4.8, 0.45, 'Future work', { size: 20, bold: true, color: 'text2' }),
-    B(7.05, 2.45, 5.5, 4.05, ['Fully offline AI (Ollama or WebLLM in the browser)', 'Better Urdu Nastaliq OCR and handwriting', 'Draft reply letters, e.g. an installment request', 'Mobile app with camera, WhatsApp sharing and deadline alerts', 'More languages: Sindhi, Punjabi, Pashto'], { size: 15 }),
+    T(7.75, 1.72, 4.8, 0.45, 'Next steps', { size: 20, bold: true, color: 'text2' }),
+    B(7.05, 2.45, 5.5, 4.05, ['AI that works without internet', 'Better reading of Urdu and handwriting', 'Help to write a reply letter', 'Mobile app with camera and reminders', 'More languages: Sindhi, Punjabi, Pashto'], { size: 16 }),
   ],
 });
 
-// 16 — Team
+// 17 — Team
 add({
-  layout: 'CONTENT', section: 'Wrap-up', title: 'Who built what',
-  notes: 'Each member says one sentence about their own part. Everyone should be able to explain any part of the code (viva).',
+  layout: 'CONTENT', section: 'Wrap-up', title: 'Who did what',
+  notes: 'Each member says one sentence about their own part. Everyone should be able to explain any part (viva).',
   els: (await Promise.all([
-    ['Users', 'M. Faran Ishfaq', '41000', 'Group lead · Express server · Gemini + Groq integration · fallback & cache · GitHub'],
-    ['ScanText', 'Haleema Niaz', '41037', 'Module 1: upload and OCR (pdf.js, Tesseract.js, Gemini Vision) · test files'],
-    ['Languages', 'Fatima tu Zahra', '40986', 'Modules 2 & 3: bilingual summary UI, key-info extraction & highlighting · SRS & diagrams'],
-    ['FileDown', 'Iqra Arooj', '40998', 'Modules 4 & 5: chat with voice, PDF export · test cases · report & slides'],
+    ['Users', 'M. Faran Ishfaq', '41000', 'Group lead · server · Gemini and Groq · backup and saved results · GitHub'],
+    ['ScanText', 'Haleema Niaz', '41037', 'Module 1: upload and reading PDFs and photos · test files'],
+    ['Languages', 'Fatima tu Zahra', '40986', 'Modules 2 and 3: English/Urdu summary and key info · SRS and diagrams'],
+    ['FileDown', 'Iqra Arooj', '40998', 'Modules 4 and 5: chat, voice and PDF export · tests · report and slides'],
   ].map(async ([ic, n, r, t], i) => {
     const x = 0.6 + (i % 2) * 6.2, y = 1.45 + Math.floor(i / 2) * 2.65;
     return [
@@ -388,22 +417,22 @@ add({
       ...(await iconTile(ic, x + 0.28, y + 0.3, 0.7)),
       T(x + 1.2, y + 0.3, 4.5, 0.45, n, { size: 20, bold: true, color: 'text2' }),
       T(x + 1.2, y + 0.75, 4.5, 0.35, `Roll No. ${r}`, { size: 14, color: 'accent1' }),
-      T(x + 0.28, y + 1.25, 5.4, 0.95, t, { size: 14, color: '334155' }),
+      T(x + 0.28, y + 1.25, 5.4, 0.95, t, { size: 15, color: '334155' }),
     ];
   }))).flat(),
 });
 
-// 17 — Thanks
+// 18 — Thanks
 add({
   layout: 'DARK', section: 'Wrap-up',
-  notes: 'Thank the panel and invite questions. Keep the app open in the browser for any live demo request. If the internet or AI limit fails, switch on Demo mode.',
+  notes: 'Thank the teachers and ask for questions. Keep the app open for a live demo. If the internet or the AI limit fails, turn on Demo mode.',
   els: [
     IMG(logoPng, 0.8, 1.2, 0.95, 0.95, { border: false, shadow: false }),
-    T(0.8, 2.35, 8, 1.1, 'Thank you — questions?', { size: 48, bold: true, color: 'FFFFFF', font: 'head' }),
-    await urdu('شکریہ! سوالات؟', 0.8, 3.45, 0.95, 'A7F3D0'),
+    T(0.8, 2.35, 8, 1.1, 'Thank you! Any questions?', { size: 48, bold: true, color: 'FFFFFF', font: 'head' }),
+    await urdu('شکریہ! کوئی سوال؟', 0.8, 3.45, 0.95, 'A7F3D0'),
     R(0.8, 4.75, 8.2, 1.55, '065F46', { radius: 0.14 }),
     T(1.1, 4.9, 7.7, 0.45, GITHUB, { size: 20, bold: true, color: 'FFFFFF' }),
-    T(1.1, 5.4, 7.7, 0.75, 'Run it: npm install  →  add a free Gemini key to server/.env  →  npm run dev', { size: 15, color: 'D1FAE5' }),
+    T(1.1, 5.4, 7.7, 0.75, 'To run: npm install  →  put a free Gemini key in server/.env  →  npm run dev', { size: 15, color: 'D1FAE5' }),
     T(9.4, 6.25, 3.3, 0.5, 'For understanding only — not legal advice', { size: 11, color: 'A7F3D0', align: 'right' }),
   ],
 });
@@ -512,7 +541,7 @@ ul.t { padding-left: 24px; } ul.t li { margin-bottom: 13px; }
 table.t { border-collapse: collapse; } table.t th { background:#${hex('accent1')}; color:#fff; text-align:left; }
 table.t th, table.t td { border: 0.5pt solid #E2E8F0; padding: 5px 6px; vertical-align: middle; }
 </style></head><body>${htmlSlides.join('')}</body></html>`;
-const htmlFile = path.join(OUT, 'slides', 'slides.html');
+const htmlFile = path.join(GEN, 'slides.html');
 fs.writeFileSync(htmlFile, html);
 await page.setViewport({ width: Math.round(W * PX), height: Math.round(H * PX), deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'networkidle0' });
@@ -521,10 +550,10 @@ const overflow = await page.evaluate(() => [...document.querySelectorAll('[data-
   return el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2 ? `slide ${slide}: "${el.innerText.slice(0, 50)}" (${el.scrollWidth}x${el.scrollHeight} > ${el.clientWidth}x${el.clientHeight})` : null;
 }).filter(Boolean));
 console.log(overflow.length ? `TEXT OVERFLOW:\n${overflow.join('\n')}` : 'text fit check: OK (no overflow)');
-await page.pdf({ path: path.join(OUT, 'Presentation.pdf'), width: `${Math.round(W * PX)}px`, height: `${Math.round(H * PX)}px`, printBackground: true, pageRanges: '' });
+await page.pdf({ path: path.join(GEN, 'slides-preview.pdf'), width: `${Math.round(W * PX)}px`, height: `${Math.round(H * PX)}px`, printBackground: true, pageRanges: '' });
 for (let i = 0; i < slides.length; i++) {
   await page.evaluate((n) => window.scrollTo(0, n * 720), i);
   await page.screenshot({ path: path.join(GEN, `preview-${String(i + 1).padStart(2, '0')}.png`), clip: { x: 0, y: i * 720, width: 1280, height: 720 } });
 }
-console.log('wrote Presentation.pdf and previews');
+console.log('wrote preview PDF and images in docs/slides/generated');
 await browser.close();

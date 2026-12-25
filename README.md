@@ -99,6 +99,8 @@ After changing `server/.env`, stop with **Ctrl + C** and run `npm run dev` again
 - Click a **sample document** (or switch on **Demo mode** first for guaranteed offline results), or
 - Upload one of the test files in `client/public/samples/`:
   `electricity-notice-photo.png` (OCR), `electricity-notice-scanned.pdf` (scanned PDF → OCR), `tax-notice-digital.pdf` (digital PDF).
+  `roll-number-slip.png` and `gas-bill.png` show the **At a glance** card (roll number, test date/time/centre; due date, amount and fine).
+  All sample files are fictional.
 
 ---
 
@@ -138,7 +140,7 @@ KaghazAsaan/
 │  ├─ src/prompts.js            prompt templates
 │  ├─ test/                     server unit tests
 │  └─ .env.example              copy to .env and add your free key
-├─ docs/                        SRS, diagrams, test cases, screenshots, report & slides
+├─ docs/                        Report.pdf, Presentation.pptx, SRS, diagrams, test cases, screenshots
 └─ scripts/                     e2e tests, sample-file generator, report/slide builders
 ```
 

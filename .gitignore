@@ -19,3 +19,7 @@ Thumbs.db
 .vscode/
 .idea/
 docs/slides/generated/
+
+# print-only HTML made by scripts/build-docs.mjs
+docs/report.html
+docs/srs.html

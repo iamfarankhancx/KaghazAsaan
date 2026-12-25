@@ -2,6 +2,7 @@
 //   docs/TEST_CASES.md   (from docs/test-results.json + unit test runs)
 //   docs/SRS.pdf         (from docs/SRS.md)
 //   docs/Report.pdf      (project report with diagrams, screenshots and test results)
+// (report.html / srs.html are made only for printing and deleted afterwards)
 // Usage: npm run docs   (run `npm run test:e2e` first to refresh results and screenshots)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -314,31 +315,35 @@ banner, an <b>“At a glance”</b> card with these facts (English and Urdu labe
 key points and numbered next steps, with English / Urdu / Both toggles, a Listen button and Copy. Dates inside Urdu text are marked left-to-right so they never appear reversed.</p>
 ${img('screenshots/02-summary-en.png', 'Figure 5 – Plain-English summary next to the highlighted original', '92%')}
 ${img('screenshots/03-summary-ur.png', 'Figure 6 – The same summary in simple Urdu (Nastaliq, right-to-left)', '92%')}
+<p>Two real results with the free Gemini key on test documents show what the reader sees first: for a roll number slip the roll number,
+test date, reporting time, test time and centre; for a gas bill the due date, the amount before the due date and the amount after it.</p>
+${img('slides/assets/slip-glance.png', 'Figure 7 – Real result for a roll number slip: “At a glance” card and one short paragraph in English and Urdu', '70%')}
+${img('slides/assets/bill-glance.png', 'Figure 8 – Real result for a gas bill: due date, amount before and after the due date, and the fine', '70%')}
 
 <h3>Module 3 – Key information extraction</h3>
 <p>The Key info tab shows a sorted timeline of dates with "Deadline" badges and a live countdown ("in 11 days", "passed 7 days ago"),
 an <i>Add reminder</i> link that downloads an .ics calendar event, amount cards, parties and a who-must-do-what table. A rule-based
 scanner independently finds dates and amounts in the text as a cross-check of the AI.</p>
-${img('screenshots/04-key-info.png', 'Figure 7 – Dates & deadlines, amounts, parties and duties', '80%')}
+${img('screenshots/04-key-info.png', 'Figure 9 – Dates & deadlines, amounts, parties and duties', '80%')}
 
 <h3>Module 4 – Question-answer chat</h3>
 <p>Users can type or speak questions in English, Urdu or Roman Urdu. The server sends the document plus the last 8 messages to the AI
 with the rule "answer only from the document; if it is not there, say so". Suggested questions help first-time users. Every answer
 shows its source (Gemini, Groq, Demo or Offline) and can be read aloud.</p>
-${img('screenshots/05-chat.png', 'Figure 8 – Chat with a Roman Urdu and an Urdu question', '92%')}
+${img('screenshots/05-chat.png', 'Figure 10 – Chat with a Roman Urdu and an Urdu question', '92%')}
 
 <h3>Module 5 – Export summary as PDF</h3>
 <p>The Export tab shows a live preview. <code>exportPdf.js</code> builds an A4 PDF with jsPDF: English blocks are captured with
 html-to-image, while Urdu blocks are drawn directly with the browser's Canvas text engine (right-to-left, Nastaliq), which gives correct
 letter joining and number order. Page numbers and the disclaimer are added to every page. A .txt download and Print are also available.</p>
-${img('screenshots/07-export.png', 'Figure 9 – Export tab with preview', '92%')}
+${img('screenshots/07-export.png', 'Figure 11 – Export tab with preview', '92%')}
 
 <h3>Reliability features: AI mode, free-limit fallback and mobile view</h3>
-<p>With a key, results come from Gemini (Figure 10). If the free limit is reached (HTTP 429) the server tries Groq; if no provider
-works, the user sees a friendly message and an offline analysis instead of an error page (Figure 11). The layout is fully responsive (Figure 12).</p>
-${img('screenshots/13-ai-summary.png', 'Figure 10 – AI analysis (Gemini API format) in English and Urdu', '92%')}
-${img('screenshots/16-rate-limit.png', 'Figure 11 – Graceful fallback when the free-tier limit is reached', '92%')}
-${img('screenshots/18-mobile.png', 'Figure 12 – Mobile layout (390 px)', '34%')}
+<p>With a key, results come from Gemini (Figure 12). If the free limit is reached (HTTP 429) the server tries Groq; if no provider
+works, the user sees a friendly message and an offline analysis instead of an error page (Figure 13). The layout is fully responsive (Figure 14).</p>
+${img('screenshots/13-ai-summary.png', 'Figure 12 – AI analysis (Gemini API format) in English and Urdu', '92%')}
+${img('screenshots/16-rate-limit.png', 'Figure 13 – Graceful fallback when the free-tier limit is reached', '92%')}
+${img('screenshots/18-mobile.png', 'Figure 14 – Mobile layout (390 px)', '34%')}
 </section>
 
 <section class="chapter">
@@ -459,3 +464,5 @@ async function toPdf(htmlFile, pdfFile, footer = true) {
 await toPdf('report.html', 'Report.pdf');
 await toPdf('srs.html', 'SRS.pdf');
 await browser.close();
+// keep only the PDFs: one report, one SRS (the HTML was only needed for printing)
+for (const f of ['report.html', 'srs.html']) fs.rmSync(path.join(DOCS, f), { force: true });

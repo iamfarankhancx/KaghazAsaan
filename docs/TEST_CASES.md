@@ -34,26 +34,26 @@ AI test cases (TC13–TC16, TC19, TC20) use a local mock server that answers exa
 |---|---|---|---|
 | U01 | client · bidi.test.js | fixUrduNumbers (Urdu date direction fix) › adds a Left-to-Right Mark before dates inside Urdu text | Pass |
 | U02 | client · bidi.test.js | fixUrduNumbers (Urdu date direction fix) › leaves English text unchanged | Pass |
-| U03 | client · extract.test.js | toISODate › parses day-first numeric dates (Pakistan format) | Pass |
-| U04 | client · extract.test.js | toISODate › parses written dates | Pass |
-| U05 | client · extract.test.js | toISODate › rejects impossible dates | Pass |
-| U06 | client · extract.test.js | extraction on sample electricity notice › finds all dates and flags deadlines | Pass |
-| U07 | client · extract.test.js | extraction on sample electricity notice › finds amounts with currency | Pass |
-| U08 | client · extract.test.js | extraction on sample electricity notice › finds duty sentences | Pass |
-| U09 | client · extract.test.js | parties › finds people, organisations and CNIC numbers | Pass |
-| U10 | client · extract.test.js | helpers › counts days until a deadline | Pass |
-| U11 | client · extract.test.js | helpers › builds non-overlapping highlight ranges | Pass |
-| U12 | client · extract.test.js | helpers › splits English and Urdu sentences | Pass |
-| U13 | client · extract.test.js | offline mode › produces an analysis without AI | Pass |
-| U14 | client · extract.test.js | offline mode › answers Roman Urdu questions by retrieval | Pass |
-| U15 | client · extract.test.js | context sentences › keeps "Rs." inside the sentence used as context | Pass |
-| U16 | client · keyfacts.test.js | offline key facts › reads a roll number slip | Pass |
-| U17 | client · keyfacts.test.js | offline key facts › reads a gas bill without mixing up the two amounts | Pass |
-| U18 | client · keyfacts.test.js | offline key facts › writes a short bilingual summary instead of copying the raw text | Pass |
-| U19 | client · keyfacts.test.js | offline key facts › handles OCR quirks: two table cells on one line, and header row + value row | Pass |
-| U20 | client · keyfacts.test.js | offline key facts › answers "kab aur kahan" from the key facts when there is no AI | Pass |
-| U21 | client · keyfacts.test.js | offline key facts › keeps "AM" in a time range, reads the bill month, and picks the due date as the key date | Pass |
-| U22 | client · keyfacts.test.js | offline key facts › understands an Urdu notice without AI (type, deadline with "تک", fine) | Pass |
+| U03 | client · keyfacts.test.js | offline key facts › reads a roll number slip | Pass |
+| U04 | client · keyfacts.test.js | offline key facts › reads a gas bill without mixing up the two amounts | Pass |
+| U05 | client · keyfacts.test.js | offline key facts › writes a short bilingual summary instead of copying the raw text | Pass |
+| U06 | client · keyfacts.test.js | offline key facts › handles OCR quirks: two table cells on one line, and header row + value row | Pass |
+| U07 | client · keyfacts.test.js | offline key facts › answers "kab aur kahan" from the key facts when there is no AI | Pass |
+| U08 | client · keyfacts.test.js | offline key facts › keeps "AM" in a time range, reads the bill month, and picks the due date as the key date | Pass |
+| U09 | client · keyfacts.test.js | offline key facts › understands an Urdu notice without AI (type, deadline with "تک", fine) | Pass |
+| U10 | client · extract.test.js | toISODate › parses day-first numeric dates (Pakistan format) | Pass |
+| U11 | client · extract.test.js | toISODate › parses written dates | Pass |
+| U12 | client · extract.test.js | toISODate › rejects impossible dates | Pass |
+| U13 | client · extract.test.js | extraction on sample electricity notice › finds all dates and flags deadlines | Pass |
+| U14 | client · extract.test.js | extraction on sample electricity notice › finds amounts with currency | Pass |
+| U15 | client · extract.test.js | extraction on sample electricity notice › finds duty sentences | Pass |
+| U16 | client · extract.test.js | parties › finds people, organisations and CNIC numbers | Pass |
+| U17 | client · extract.test.js | helpers › counts days until a deadline | Pass |
+| U18 | client · extract.test.js | helpers › builds non-overlapping highlight ranges | Pass |
+| U19 | client · extract.test.js | helpers › splits English and Urdu sentences | Pass |
+| U20 | client · extract.test.js | offline mode › produces an analysis without AI | Pass |
+| U21 | client · extract.test.js | offline mode › answers Roman Urdu questions by retrieval | Pass |
+| U22 | client · extract.test.js | context sentences › keeps "Rs." inside the sentence used as context | Pass |
 | U23 | server · api.test.js | health reports no AI when no keys are set | Pass |
 | U24 | server · api.test.js | analyze rejects text that is too short (400) | Pass |
 | U25 | server · api.test.js | analyze returns 503 NO_KEY without keys | Pass |
