@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Inter; font-weight: 400; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 800; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2); }
+@font-face { font-family: Nastaliq; font-weight: 400; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2); }
+@font-face { font-family: Nastaliq; font-weight: 700; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-700-normal.woff2); }
+* { box-sizing: border-box; }
+body { font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+h1 { font-size: 20pt; color: #064e3b; margin: 0 0 6pt; page-break-after: avoid; }
+h2 { font-size: 14pt; color: #065f46; margin: 16pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #0f172a; margin: 12pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #065f46; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: 600; }
+td { border-bottom: 1px solid #e2e8f0; padding: 4pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+a { color: #047857; }
+.urdu { font-family: Nastaliq, serif; direction: rtl; line-height: 2.2; }
+figure { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
+figcaption { font-size: 9pt; color: #475569; margin-top: 4pt; font-style: italic; }
+.chapter { page-break-before: always; }
+.pass { color: #15803d; font-weight: 700; }
+.fail { color: #b91c1c; font-weight: 700; }
+.callout { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8pt 10pt; margin: 6pt 0 10pt; }
+.warn { background: #fffbeb; border-color: #fde68a; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.stat { border: 1px solid #a7f3d0; border-radius: 8px; padding: 8pt; text-align: center; }
+.stat b { display: block; font-size: 20pt; color: #047857; }
+ body{font-size:9.6pt} h2{margin-top:9pt} table{font-size:8.4pt}</style></head><body><h1>Software Requirements Specification (SRS) – KaghazAsaan</h1>
+<p><strong>Project:</strong> KaghazAsaan – Official Document Simplifier (B‑10) · <strong>Group:</strong> 12 · <strong>Version:</strong> 1.0 · <strong>Date:</strong> 25 December 2026
+<strong>Members:</strong> Haleema Niaz (41037), M. Faran Ishfaq (41000), Fatima tu Zahra (40986), Iqra Arooj (40998)</p>
+<h2>1. Problem</h2>
+<p>Official letters, utility notices, tax notices and agreements in Pakistan are written in difficult legal English
+(&quot;hereinafter&quot;, &quot;failing which&quot;, &quot;without prejudice&quot;). Many people cannot tell <strong>what they must do, by when, and how
+much they must pay</strong>. Missing a deadline can mean penalties, disconnection or legal action. Lawyers and agents cost
+money, and people are often embarrassed to ask.</p>
+<h2>2. Purpose and scope</h2>
+<p>KaghazAsaan is a web application that lets a user upload a document (PDF or photo), reads the text with OCR, and
+uses a free AI model to explain it in <strong>simple English and simple Urdu</strong>, extract <strong>dates, deadlines, amounts,
+parties and duties</strong>, answer <strong>questions</strong> about the document, and <strong>export</strong> the explanation as a PDF.
+It runs on a laptop with <code>npm install</code> and <code>npm run dev</code>, costs nothing (free APIs only), and is <strong>for
+understanding only, not legal advice</strong>.
+<em>Out of scope:</em> legal advice, filing or paying on the user&#39;s behalf, user accounts and cloud storage,
+handwritten-document recognition guarantees.</p>
+<h2>3. Users</h2>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Need</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ordinary citizen (consumer, tenant, taxpayer)</td>
+<td>Understand a notice/bill/agreement in Urdu; know deadlines and amounts</td>
+</tr>
+<tr>
+<td>Student / first-time job seeker</td>
+<td>Understand university, bank or job letters</td>
+</tr>
+<tr>
+<td>Elderly or low-literacy user</td>
+<td>Listen to the explanation; ask questions by voice in Urdu</td>
+</tr>
+<tr>
+<td>Helper (family member, social worker)</td>
+<td>Quickly summarise and print/share a document for someone else</td>
+</tr>
+</tbody></table>
+<h2>4. Functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FR‑1</td>
+<td>The system shall accept PDF, JPG, PNG, WEBP and TXT files up to 15 MB (drag &amp; drop or file picker) and pasted text.</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>FR‑2</td>
+<td>The system shall extract text from digital PDFs (pdf.js) and run OCR (Tesseract.js, English/Urdu/both) on scanned pages and photos, showing progress.</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>FR‑3</td>
+<td>The user shall be able to view and correct the extracted text and re-analyse it.</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>FR‑4</td>
+<td>The system shall generate a plain-language summary, key points and next steps in <strong>English and Urdu</strong> using a free AI API (Gemini; Groq fallback).</td>
+<td>M2</td>
+</tr>
+<tr>
+<td>FR‑5</td>
+<td>The system shall read the summary aloud (Web Speech API).</td>
+<td>M2</td>
+</tr>
+<tr>
+<td>FR‑6</td>
+<td>The system shall extract dates (with deadline flag and days remaining), amounts, parties and duties, and highlight dates, amounts and duty words in the document text.</td>
+<td>M3</td>
+</tr>
+<tr>
+<td>FR‑7</td>
+<td>The user shall be able to download a calendar reminder (.ics) for a deadline.</td>
+<td>M3</td>
+</tr>
+<tr>
+<td>FR‑8</td>
+<td>The user shall be able to ask questions in English, Urdu or Roman Urdu (typed or by voice) and get answers based only on the document.</td>
+<td>M4</td>
+</tr>
+<tr>
+<td>FR‑9</td>
+<td>The system shall export the summary (English/Urdu/both, optional chat) as a PDF; .txt download and print shall also be available.</td>
+<td>M5</td>
+</tr>
+<tr>
+<td>FR‑10</td>
+<td>The system shall keep a history of analysed documents in the browser and allow reopening and deleting them.</td>
+<td>–</td>
+</tr>
+<tr>
+<td>FR‑11</td>
+<td>The system shall provide a Demo mode with saved outputs, and an offline rule-based analysis when no AI is available or the free limit is reached.</td>
+<td>–</td>
+</tr>
+<tr>
+<td>FR‑12</td>
+<td>The system shall show the disclaimer &quot;for understanding only, not legal advice&quot; on every screen and in the exported PDF.</td>
+<td>–</td>
+</tr>
+</tbody></table>
+<h2>5. Non-functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR‑1</td>
+<td>Cost</td>
+<td>Zero cost: only free tiers / open-source libraries; no credit card.</td>
+</tr>
+<tr>
+<td>NFR‑2</td>
+<td>Security</td>
+<td>API keys are stored only in <code>server/.env</code> (git-ignored); the browser never receives them; <code>.env.example</code> is provided.</td>
+</tr>
+<tr>
+<td>NFR‑3</td>
+<td>Privacy</td>
+<td>OCR runs in the browser; only extracted text is sent to the AI; history stays in the user&#39;s own browser.</td>
+</tr>
+<tr>
+<td>NFR‑4</td>
+<td>Usability</td>
+<td>Bilingual (English/Urdu, correct RTL and Nastaliq font), simple language, a new user can get a summary in 3 clicks.</td>
+</tr>
+<tr>
+<td>NFR‑5</td>
+<td>Performance</td>
+<td>Digital PDF text extraction &lt; 2 s; AI summary normally &lt; 15 s; repeated documents served from cache instantly.</td>
+</tr>
+<tr>
+<td>NFR‑6</td>
+<td>Reliability</td>
+<td>No crash when the AI is unavailable, the key is wrong or the free limit (HTTP 429) is reached — the app falls back to Groq, cache, demo or offline mode with a clear message.</td>
+</tr>
+<tr>
+<td>NFR‑7</td>
+<td>Portability</td>
+<td>Runs on Windows/macOS/Linux with Node.js ≥ 20 and a modern browser; responsive down to 360 px phone width.</td>
+</tr>
+<tr>
+<td>NFR‑8</td>
+<td>Maintainability</td>
+<td>Modular code (one file per module), prompts in one file, automated unit and end-to-end tests.</td>
+</tr>
+<tr>
+<td>NFR‑9</td>
+<td>Accuracy / honesty</td>
+<td>The AI is instructed to use only facts in the document and say when something is not mentioned; rule-based extraction cross-checks dates and amounts.</td>
+</tr>
+</tbody></table>
+<h2>6. Constraints and assumptions</h2>
+<p>Free AI tiers have per-minute and daily limits; an internet connection is needed for AI features and the first OCR model
+download. OCR quality depends on image quality. The AI can make mistakes, so the original document is always shown
+next to the explanation.</p>
+<h2>7. Use cases (summary)</h2>
+<p><strong>Actors:</strong> Citizen/User (primary); Gemini/Groq AI API and Tesseract.js/pdf.js (supporting systems).
+Main use cases: Upload PDF/image («include» Extract text with OCR) · Paste text («extend» Correct text &amp; re-analyse) ·
+View simple summary («extend» Listen) · View key information («extend» Add deadline reminder) · Ask questions
+(«extend» Ask by voice) · Export summary as PDF («extend» Download .txt / Print) · Open sample document ·
+View/delete history · Turn Demo mode on/off. See <code>docs/diagrams/use-case.png</code> and <code>docs/diagrams/architecture.png</code>.</p>
+</body></html>

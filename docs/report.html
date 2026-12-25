@@ -1,0 +1,332 @@
+<!doctype html><html><head><meta charset="utf-8"><title>KaghazAsaan – Project Report</title><style>
+@font-face { font-family: Inter; font-weight: 400; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 800; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2); }
+@font-face { font-family: Nastaliq; font-weight: 400; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2); }
+@font-face { font-family: Nastaliq; font-weight: 700; src: url(file:///D:/summester%207%20project/KaghazAsaan/node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-700-normal.woff2); }
+* { box-sizing: border-box; }
+body { font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+h1 { font-size: 20pt; color: #064e3b; margin: 0 0 6pt; page-break-after: avoid; }
+h2 { font-size: 14pt; color: #065f46; margin: 16pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #0f172a; margin: 12pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #065f46; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: 600; }
+td { border-bottom: 1px solid #e2e8f0; padding: 4pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+a { color: #047857; }
+.urdu { font-family: Nastaliq, serif; direction: rtl; line-height: 2.2; }
+figure { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
+figcaption { font-size: 9pt; color: #475569; margin-top: 4pt; font-style: italic; }
+.chapter { page-break-before: always; }
+.pass { color: #15803d; font-weight: 700; }
+.fail { color: #b91c1c; font-weight: 700; }
+.callout { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8pt 10pt; margin: 6pt 0 10pt; }
+.warn { background: #fffbeb; border-color: #fde68a; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.stat { border: 1px solid #a7f3d0; border-radius: 8px; padding: 8pt; text-align: center; }
+.stat b { display: block; font-size: 20pt; color: #047857; }
+
+.title { height: 257mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.title .logo { width: 90px; margin: 0 auto 14pt; }
+.title h1 { font-size: 30pt; margin-bottom: 2pt; }
+.title .ur { font-family: Nastaliq; font-size: 22pt; color: #047857; line-height: 2; }
+.title .sub { font-size: 13pt; color: #334155; margin-bottom: 26pt; }
+.title table { width: 70%; margin: 0 auto 20pt; font-size: 11pt; }
+.title .meta { font-size: 10.5pt; color: #475569; line-height: 1.8; }
+.toc li { margin-bottom: 3pt; }
+</style></head><body>
+
+<section class="title">
+  <img class="logo" src="../client/public/logo.svg">
+  <h1>KaghazAsaan</h1>
+  <div class="ur">کاغذ آسان</div>
+  <div class="sub">Official Document Simplifier – Project Report</div>
+  <table>
+    <tr><th>Member name</th><th>Roll No.</th></tr>
+    <tr><td>M. Faran Ishfaq</td><td>41000</td></tr><tr><td>Haleema Niaz</td><td>41037</td></tr><tr><td>Fatima tu Zahra</td><td>40986</td></tr><tr><td>Iqra Arooj</td><td>40998</td></tr>
+  </table>
+  <div class="meta">
+    <b>Group No. 12</b> · Semester Project List B – Project B-10<br>
+    BS Software Engineering, 7th Semester<br>
+    Submission date: 25 December 2026<br>
+    GitHub: <a href="https://github.com/iamfarankhancx/KaghazAsaan">https://github.com/iamfarankhancx/KaghazAsaan</a>
+  </div>
+</section>
+
+<section class="chapter">
+<h1>Contents</h1>
+<ol class="toc">
+  <li>Introduction</li><li>Problem Statement</li><li>Objectives</li><li>Scope</li>
+  <li>SRS Summary (users, functional and non-functional requirements)</li>
+  <li>Use Case Diagram</li><li>System Architecture</li>
+  <li>Tools, Technologies and Free APIs Used</li>
+  <li>Module-wise Description with Screenshots</li>
+  <li>Testing: Test Case Table and Results</li>
+  <li>Limitations</li><li>Future Work</li>
+  <li>Contribution of Each Member</li><li>GitHub Repository and How to Run</li>
+</ol>
+
+<h2>1. Introduction</h2>
+<p>Every year millions of Pakistanis receive official papers: electricity and gas notices, tax notices, bank letters, rent
+agreements, court summons and university letters. These documents are usually written in formal legal English full of
+phrases such as <i>"hereinafter"</i>, <i>"failing which"</i> and <i>"without prejudice"</i>. Many readers — even educated ones — cannot
+quickly answer three simple questions: <b>What does this say? What must I do? By when, and how much?</b></p>
+<p><b>KaghazAsaan</b> (<span class="urdu">کاغذ آسان</span>, "paper made easy") is a free web application that answers exactly
+these questions. The user uploads a PDF or a phone photo of the document. The application reads the text with OCR, uses a
+free AI model (Google Gemini) to explain it in simple English and simple Urdu, pulls out dates, deadlines, amounts, parties and
+duties, lets the user ask questions in Urdu, Roman Urdu or English, and exports the explanation as a PDF.
+The application is for understanding only and clearly states that it is <b>not legal advice</b>.</p>
+
+<h2>2. Problem Statement</h2>
+<p>Official documents use difficult language, and ordinary citizens often misunderstand deadlines, payable amounts and their
+obligations. This leads to late-payment surcharges, disconnection of utilities, tax penalties, lost security deposits and
+unnecessary visits to offices or paid agents. Existing translation tools translate word-by-word and do not explain <i>what action
+is required</i>; general chatbots require copying text manually, do not highlight deadlines and are not designed for Urdu
+speakers with low literacy. There is a need for a simple, free, bilingual tool that turns an official document into a clear
+explanation with an action list.</p>
+
+<h2>3. Objectives</h2>
+<ol>
+  <li>Accept PDF and image documents and extract their text reliably, including scanned pages (OCR in English and Urdu).</li>
+  <li>Produce a plain-language summary, key points and step-by-step actions in <b>both English and Urdu</b>.</li>
+  <li>Automatically extract and highlight <b>dates and deadlines, amounts, parties and duties</b>, with days remaining.</li>
+  <li>Provide a <b>question-answer chat</b> grounded only in the uploaded document, in Urdu, Roman Urdu or English.</li>
+  <li>Allow the user to <b>export</b> the explanation as a PDF to share or print.</li>
+  <li>Keep the system <b>zero-cost</b>, privacy-friendly (keys on server, OCR in browser) and runnable with two commands.</li>
+  <li>Stay usable when the free AI limit is reached (fallback provider, cache, Demo mode, offline mode).</li>
+</ol>
+
+<h2>4. Scope</h2>
+<div class="grid2">
+<div class="callout"><b>In scope</b><ul>
+<li>Utility bills/notices, tax notices, rent/tenancy agreements, bank and official letters (English or Urdu)</li>
+<li>PDF (digital/scanned), JPG, PNG, WEBP, TXT and pasted text</li>
+<li>Summaries in English and Urdu; Q&amp;A in English, Urdu, Roman Urdu</li>
+<li>Export to PDF / TXT, calendar reminder, print</li>
+<li>Single-user use on a laptop or phone browser; history kept in the browser</li></ul></div>
+<div class="callout warn"><b>Out of scope</b><ul>
+<li>Legal advice or deciding what the user should do legally</li>
+<li>Filing, paying or replying on the user's behalf</li>
+<li>User accounts, cloud storage, multi-user sharing</li>
+<li>Guaranteed recognition of handwriting or very poor photos</li>
+<li>Paid APIs or services of any kind</li></ul></div>
+</div>
+</section>
+
+<section class="chapter">
+<h2>5. SRS Summary</h2>
+<p>The full Software Requirements Specification is provided separately as <code>docs/SRS.pdf</code> (2 pages). A summary follows.</p>
+<h3>5.1 Users</h3>
+<table><tr><th>User</th><th>Main need</th></tr>
+<tr><td>Ordinary citizen (consumer, tenant, taxpayer)</td><td>Understand a notice/bill/agreement in Urdu; know deadlines and amounts</td></tr>
+<tr><td>Student / job seeker</td><td>Understand university, bank and job letters</td></tr>
+<tr><td>Elderly or low-literacy user</td><td>Listen to the explanation; ask questions by voice in Urdu</td></tr>
+<tr><td>Helper (family member, social worker)</td><td>Summarise, print or share a document for someone else</td></tr></table>
+<h3>5.2 Functional requirements</h3>
+<table><tr><th>ID</th><th>Requirement</th><th>Module</th></tr>
+<tr><td>FR-1</td><td>Accept PDF, JPG, PNG, WEBP, TXT (≤ 15 MB) by drag &amp; drop / file picker, and pasted text</td><td>M1</td></tr>
+<tr><td>FR-2</td><td>Extract text from digital PDFs (pdf.js); OCR scanned pages and photos (Tesseract.js, English/Urdu/both) with progress</td><td>M1</td></tr>
+<tr><td>FR-3</td><td>View and correct extracted text and re-analyse</td><td>M1</td></tr>
+<tr><td>FR-4</td><td>Generate a plain-language summary, key points and next steps in English and Urdu (Gemini, Groq fallback)</td><td>M2</td></tr>
+<tr><td>FR-5</td><td>Read the summary aloud (Web Speech API)</td><td>M2</td></tr>
+<tr><td>FR-6</td><td>Extract dates (deadline flag, days remaining), amounts, parties and duties; highlight them in the text</td><td>M3</td></tr>
+<tr><td>FR-7</td><td>Download a calendar reminder (.ics) for a deadline</td><td>M3</td></tr>
+<tr><td>FR-8</td><td>Answer questions in English/Urdu/Roman Urdu (typed or voice) using only the document</td><td>M4</td></tr>
+<tr><td>FR-9</td><td>Export the summary (EN/UR/both, optional chat) as PDF; also .txt and print</td><td>M5</td></tr>
+<tr><td>FR-10</td><td>Keep a history of analysed documents in the browser; reopen/delete</td><td>–</td></tr>
+<tr><td>FR-11</td><td>Demo mode with saved outputs; offline rule-based analysis when AI is unavailable</td><td>–</td></tr>
+<tr><td>FR-12</td><td>Show "for understanding only, not legal advice" on every screen and in the PDF</td><td>–</td></tr></table>
+<h3>5.3 Non-functional requirements</h3>
+<table><tr><th>ID</th><th>Category</th><th>Requirement</th></tr>
+<tr><td>NFR-1</td><td>Cost</td><td>Zero cost: free tiers and open-source libraries only; no credit card</td></tr>
+<tr><td>NFR-2</td><td>Security</td><td>API keys only in <code>server/.env</code> (git-ignored), never sent to the browser; <code>.env.example</code> provided</td></tr>
+<tr><td>NFR-3</td><td>Privacy</td><td>OCR runs in the browser; only extracted text goes to the AI; history stays in the user's browser</td></tr>
+<tr><td>NFR-4</td><td>Usability</td><td>Bilingual UI with correct right-to-left Urdu (Nastaliq font); summary in 3 clicks</td></tr>
+<tr><td>NFR-5</td><td>Performance</td><td>Digital PDF text &lt; 2 s; AI summary normally &lt; 15 s; repeated documents served from cache instantly</td></tr>
+<tr><td>NFR-6</td><td>Reliability</td><td>No crash on missing key, wrong key or free-limit (HTTP 429): fallback to Groq, cache, demo or offline with a clear message</td></tr>
+<tr><td>NFR-7</td><td>Portability</td><td>Windows/macOS/Linux, Node.js ≥ 20, modern browser; responsive to 360 px phone width</td></tr>
+<tr><td>NFR-8</td><td>Maintainability</td><td>One file per module, prompts in one file, automated unit and end-to-end tests</td></tr>
+<tr><td>NFR-9</td><td>Accuracy</td><td>AI uses only facts in the document and says when something is not mentioned; rule-based cross-check of dates/amounts</td></tr></table>
+</section>
+
+<section class="chapter">
+<h2>6. Use Case Diagram</h2>
+<p>The primary actor is the <b>Citizen/User</b>. Two supporting systems take part: the free <b>Gemini/Groq AI API</b> (summary, key
+information and chat) and the in-browser <b>Tesseract.js/pdf.js</b> OCR engine. "Upload PDF/image" always <i>includes</i> text
+extraction; optional behaviours (listening, reminders, voice questions, .txt/print, correcting OCR text) <i>extend</i> the base use cases.</p>
+<figure><img src="diagrams/use-case.png" style="width:100%"><figcaption>Figure 1 – Use case diagram of KaghazAsaan</figcaption></figure>
+</section>
+
+<section class="chapter">
+<h2>7. System Architecture</h2>
+<p>KaghazAsaan uses a simple three-tier architecture:</p>
+<ol>
+<li><b>Browser (React + Vite + Tailwind CSS).</b> All screens, OCR (pdf.js and Tesseract.js), rule-based extraction and highlighting,
+PDF export (jsPDF), speech (Web Speech API) and storage (localStorage) run here. Documents never leave the laptop as images unless the user selects Gemini Vision OCR.</li>
+<li><b>Node.js + Express API.</b> A thin server that holds the API keys in <code>.env</code>, builds the prompts, calls the AI providers in
+order (Gemini → Groq), parses and normalises the JSON, and caches results. Endpoints: <code>/api/health</code>, <code>/api/analyze</code>, <code>/api/chat</code>, <code>/api/ocr</code>.</li>
+<li><b>Free cloud AI.</b> Google Gemini (<code>gemini-2.5-flash</code>) is the primary model; Groq (<code>llama-3.3-70b-versatile</code>) is an optional fallback.</li>
+</ol>
+<figure><img src="diagrams/architecture.png" style="width:100%"><figcaption>Figure 2 – System architecture</figcaption></figure>
+<h3>7.1 Processing flow</h3>
+<ol>
+<li>User uploads a file → <code>ocr.js</code> reads the PDF text layer; pages with almost no text are rendered to a canvas and OCR'd.</li>
+<li>The text is shown with highlights (rule-based <code>extract.js</code>) and sent to <code>POST /api/analyze</code>.</li>
+<li>The server sends the text with a strict JSON schema prompt to Gemini; on error/429 it tries Groq; the JSON is validated and returned.</li>
+<li>The browser caches the result (hash of text) and shows Summary, Key info, Ask and Export tabs.</li>
+<li>If no AI is available: saved demo output (sample documents) or an offline rule-based analysis is shown with a clear notice.</li>
+</ol>
+</section>
+
+<section class="chapter">
+<h2>8. Tools, Technologies and Free APIs Used</h2>
+<table><tr><th>Area</th><th>Tool / API</th><th>Purpose</th><th>Cost</th></tr>
+<tr><td>Front-end</td><td>React 19, Vite 8</td><td>Single-page application, fast dev server</td><td>Free, open source</td></tr>
+<tr><td>Styling</td><td>Tailwind CSS 4, lucide-react icons, Inter + Noto Nastaliq Urdu (Fontsource)</td><td>Modern responsive UI, correct Urdu script</td><td>Free</td></tr>
+<tr><td>Back-end</td><td>Node.js 24, Express 5, dotenv, cors</td><td>API proxy that keeps keys secret</td><td>Free</td></tr>
+<tr><td>AI (text)</td><td><b>Google Gemini API</b> – gemini-2.5-flash (Google AI Studio free key)</td><td>Summary EN/UR, extraction (JSON), chat</td><td>Free tier</td></tr>
+<tr><td>AI (fallback)</td><td><b>Groq API</b> – llama-3.3-70b-versatile</td><td>Used automatically if Gemini fails / limit reached</td><td>Free tier</td></tr>
+<tr><td>AI (vision)</td><td>Gemini Vision (same key)</td><td>Optional OCR for difficult Urdu scans</td><td>Free tier</td></tr>
+<tr><td>OCR</td><td><b>Tesseract.js 7</b> (eng + urd models)</td><td>OCR of photos and scanned PDFs in the browser</td><td>Free, open source</td></tr>
+<tr><td>PDF reading</td><td><b>pdf.js</b> (pdfjs-dist 6)</td><td>Text layer extraction, page rendering</td><td>Free, open source</td></tr>
+<tr><td>PDF export</td><td><b>jsPDF 4</b>, html-to-image, Canvas 2D</td><td>A4 PDF with English and correctly shaped Urdu</td><td>Free, open source</td></tr>
+<tr><td>Speech</td><td>Web Speech API</td><td>Listen to summary, voice questions</td><td>Free (browser)</td></tr>
+<tr><td>Storage</td><td>localStorage</td><td>History, cache, settings</td><td>Free (browser)</td></tr>
+<tr><td>Testing</td><td>Vitest, node:test, Puppeteer-core + Edge</td><td>Unit and end-to-end tests</td><td>Free</td></tr>
+<tr><td>Version control</td><td>Git + GitHub</td><td>Source code hosting and collaboration</td><td>Free</td></tr></table>
+<div class="callout"><b>Zero cost and key safety:</b> no paid API or credit card is used. The Gemini/Groq keys are placed in
+<code>server/.env</code>, which is listed in <code>.gitignore</code> and excluded from the ZIP; a <code>.env.example</code> file shows the format.</div>
+</section>
+
+<section class="chapter">
+<h2>9. Module-wise Description with Screenshots</h2>
+<h3>Home screen</h3>
+<p>The home screen offers file upload (drag &amp; drop), paste-text mode, OCR language (English / Urdu / Both) and engine selection,
+three fictional sample documents, recent documents, and a "How it works" strip. The header shows whether the AI is available and has the Demo mode switch.</p>
+<figure><img src="screenshots/01-home.png" style="width:92%"><figcaption>Figure 3 – Home screen</figcaption></figure>
+
+<h3>Module 1 – PDF/image upload and OCR</h3>
+<p><code>ocr.js</code> reads digital PDFs page by page with pdf.js. If a page contains fewer than 40 characters of text it is treated as
+scanned: it is rendered at 2.2× resolution and passed to Tesseract.js (or Gemini Vision). Images are OCR'd directly. A progress screen
+shows each stage. The extracted text is displayed with colour highlights (blue = date, green = amount, yellow = duty/deadline word,
+purple = party) and can be edited and re-analysed if OCR made mistakes.</p>
+<figure><img src="screenshots/09-ocr-image.png" style="width:92%"><figcaption>Figure 4 – A phone photo of a notice read by Tesseract.js OCR in the browser (offline analysis shown, no API key)</figcaption></figure>
+
+<h3>Module 2 – Plain-language summary in Urdu and English</h3>
+<p>The server sends the text to Gemini with a system prompt that requires simple language (class-6 level English, everyday Urdu in
+Urdu script), only facts from the document, and a fixed JSON schema (summary, key points, actions, dates, amounts, parties, duties,
+difficult terms). The Summary tab shows an urgency banner, the explanation, key points and numbered next steps, with English / Urdu /
+Both toggles, a Listen button and Copy. Dates inside Urdu text are marked left-to-right so they never appear reversed.</p>
+<figure><img src="screenshots/02-summary-en.png" style="width:92%"><figcaption>Figure 5 – Plain-English summary next to the highlighted original</figcaption></figure>
+<figure><img src="screenshots/03-summary-ur.png" style="width:92%"><figcaption>Figure 6 – The same summary in simple Urdu (Nastaliq, right-to-left)</figcaption></figure>
+
+<h3>Module 3 – Key information extraction</h3>
+<p>The Key info tab shows a sorted timeline of dates with "Deadline" badges and a live countdown ("in 11 days", "passed 7 days ago"),
+an <i>Add reminder</i> link that downloads an .ics calendar event, amount cards, parties and a who-must-do-what table. A rule-based
+scanner independently finds dates and amounts in the text as a cross-check of the AI.</p>
+<figure><img src="screenshots/04-key-info.png" style="width:80%"><figcaption>Figure 7 – Dates & deadlines, amounts, parties and duties</figcaption></figure>
+
+<h3>Module 4 – Question-answer chat</h3>
+<p>Users can type or speak questions in English, Urdu or Roman Urdu. The server sends the document plus the last 8 messages to the AI
+with the rule "answer only from the document; if it is not there, say so". Suggested questions help first-time users. Every answer
+shows its source (Gemini, Groq, Demo or Offline) and can be read aloud.</p>
+<figure><img src="screenshots/05-chat.png" style="width:92%"><figcaption>Figure 8 – Chat with a Roman Urdu and an Urdu question</figcaption></figure>
+
+<h3>Module 5 – Export summary as PDF</h3>
+<p>The Export tab shows a live preview. <code>exportPdf.js</code> builds an A4 PDF with jsPDF: English blocks are captured with
+html-to-image, while Urdu blocks are drawn directly with the browser's Canvas text engine (right-to-left, Nastaliq), which gives correct
+letter joining and number order. Page numbers and the disclaimer are added to every page. A .txt download and Print are also available.</p>
+<figure><img src="screenshots/07-export.png" style="width:92%"><figcaption>Figure 9 – Export tab with preview</figcaption></figure>
+
+<h3>Reliability features: AI mode, free-limit fallback and mobile view</h3>
+<p>With a key, results come from Gemini (Figure 10). If the free limit is reached (HTTP 429) the server tries Groq; if no provider
+works, the user sees a friendly message and an offline analysis instead of an error page (Figure 11). The layout is fully responsive (Figure 12).</p>
+<figure><img src="screenshots/13-ai-summary.png" style="width:92%"><figcaption>Figure 10 – AI analysis (Gemini API format) in English and Urdu</figcaption></figure>
+<figure><img src="screenshots/16-rate-limit.png" style="width:92%"><figcaption>Figure 11 – Graceful fallback when the free-tier limit is reached</figcaption></figure>
+<figure><img src="screenshots/18-mobile.png" style="width:34%"><figcaption>Figure 12 – Mobile layout (390 px)</figcaption></figure>
+</section>
+
+<section class="chapter">
+<h2>10. Testing</h2>
+<p><b>Strategy.</b> Testing was done at two levels and is fully automated so it can be repeated during the viva:</p>
+<ul>
+<li><b>Unit tests</b> (Vitest for the client, node:test for the server) check date parsing, amount/duty/party extraction, sentence splitting,
+offline Q&amp;A, the Urdu number-direction fix, API validation, provider fallback, JSON parsing and caching. Run with <code>npm test</code>.</li>
+<li><b>End-to-end tests</b> (<code>npm run test:e2e</code>) start the real server and React app and drive them in headless Microsoft Edge like a user:
+uploading real PDF/PNG files, clicking tabs, chatting, exporting the PDF and checking the downloaded file. AI test cases use a local mock
+server that answers in exactly the same format as the Google Gemini API, so they run without a key or quota.</li>
+</ul>
+<div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+<div class="stat"><b>18/18</b>end-to-end test cases passed</div>
+<div class="stat"><b>26/26</b>unit tests passed</div>
+<div class="stat"><b>25/12/2026</b>date executed</div>
+</div>
+<h3>10.1 Test case table (end-to-end)</h3>
+<table><tr><th style="width:5%">ID</th><th style="width:15%">Test case</th><th style="width:18%">Steps</th><th style="width:22%">Expected result</th><th style="width:32%">Actual result</th><th style="width:8%">Pass/Fail</th></tr><tr><td><b>TC01</b></td><td>Home page loads and shows server/AI status</td><td>Open http://localhost:5173 with server running without API key</td><td>Upload panel, 3 sample documents and status "No API key – offline mode" are shown</td><td>Home page shown with 3 samples; status: "No API key – offline mode"</td><td class="pass">Pass</td></tr><tr><td><b>TC02</b></td><td>Open sample document in Demo mode – English summary</td><td>Turn on Demo mode, click "Electricity Disconnection Notice"</td><td>Workspace opens with plain-English summary, urgency "high" and highlighted text</td><td>English summary shown (mentions Rs. 18,450); 16 highlights in document text</td><td class="pass">Pass</td></tr><tr><td><b>TC03</b></td><td>Switch summary to Urdu</td><td>In Summary tab click "اردو"</td><td>Summary is shown in Urdu script, right-to-left, Nastaliq font</td><td>Urdu summary displayed, direction=rtl, font="Noto Nastaliq Urdu"; dates keep correct order (6 numbers marked LTR)</td><td class="pass">Pass</td></tr><tr><td><b>TC04</b></td><td>Key information extraction (dates, amounts, parties, duties)</td><td>Open "Key info" tab</td><td>Dates sorted with deadline badges &amp; countdown; 3 amounts; parties and duties listed</td><td>5 dates (3 deadlines with countdown), 3 amounts, parties &amp; duties shown</td><td class="pass">Pass</td></tr><tr><td><b>TC05</b></td><td>Chat – Roman Urdu question (Demo mode)</td><td>Ask tab → type "Kitni raqam deni hai?" → Ask</td><td>Answer in Roman Urdu mentioning Rs. 18,450</td><td>Roman Urdu answer with Rs. 18,450 shown; Urdu suggested question answered in Urdu</td><td class="pass">Pass</td></tr><tr><td><b>TC06</b></td><td>Chat – question not in document (offline retrieval)</td><td>Ask "zzz qqq xyz"</td><td>App says it could not find this in the document (no made-up answer)</td><td>Answer: "Offline mode: I could not find a sentence in the document about this…"</td><td class="pass">Pass</td></tr><tr><td><b>TC07</b></td><td>Export summary as PDF</td><td>Export tab → choose Both → Download PDF</td><td>A PDF file is downloaded containing the summary (English + Urdu)</td><td>Downloaded "KaghazAsaan-Final-Disconnection-Notice-Unpaid-Electricity-Bill.pdf" (843 KB, valid PDF header)</td><td class="pass">Pass</td></tr><tr><td><b>TC08</b></td><td>Upload digital PDF (pdf.js text layer)</td><td>Upload samples/tax-notice-digital.pdf</td><td>Text is extracted directly (no OCR) and contains "15-01-2027"</td><td>Extracted with "pdf text layer"; deadline 15-01-2027 highlighted; offline analysis shown with warning</td><td class="pass">Pass</td></tr><tr><td><b>TC09</b></td><td>Upload photo of a notice (Tesseract.js OCR)</td><td>OCR language English, upload samples/electricity-notice-photo.png</td><td>OCR reads the text in the browser; amount "18,450" and date "05-01-2027" are found</td><td>Tesseract OCR extracted 1799 chars; "18,450" found; date 05-01-2027 found</td><td class="pass">Pass</td></tr><tr><td><b>TC10</b></td><td>Upload scanned PDF (no text layer → OCR fallback)</td><td>Upload samples/electricity-notice-scanned.pdf</td><td>App detects scanned page, runs OCR and shows the text</td><td>Method shown as "OCR (tesseract)"; notice text extracted from the scanned page</td><td class="pass">Pass</td></tr><tr><td><b>TC11</b></td><td>Unsupported file type is rejected</td><td>Upload a .docx file</td><td>Friendly error: "Unsupported file…"; app stays on home page</td><td>Error "Unsupported file. Please upload a PDF, image (PNG/JPG/WEBP) or .txt file." shown</td><td class="pass">Pass</td></tr><tr><td><b>TC12</b></td><td>Paste text validation</td><td>Paste text tab → type "hello"</td><td>"Explain this text" button stays disabled for text under 20 characters</td><td>Button disabled (5 characters entered)</td><td class="pass">Pass</td></tr><tr><td><b>TC13</b></td><td>AI analysis through server (Gemini API format)</td><td>Start server with GEMINI key (mock endpoint), paste a water bill notice, click Explain</td><td>Server calls Gemini, returns JSON; UI shows "Source: Google Gemini" with English + Urdu summary</td><td>Summary from provider "gemini" displayed in English and Urdu</td><td class="pass">Pass</td></tr><tr><td><b>TC14</b></td><td>AI question-answer chat</td><td>Ask tab → "When is the last date?"</td><td>Answer from Gemini shown with "Gemini" badge</td><td>AI answer "The last date to pay is 20-01-2027" shown with Gemini badge</td><td class="pass">Pass</td></tr><tr><td><b>TC15</b></td><td>Result caching saves API quota</td><td>Paste the same text again</td><td>Result comes from cache – no new Gemini request</td><td>Source shown as "Saved result (cache)"; 0 new API calls</td><td class="pass">Pass</td></tr><tr><td><b>TC16</b></td><td>Free-tier limit reached (HTTP 429) – graceful fallback</td><td>Mock Gemini returns 429; paste a new notice</td><td>Friendly warning about the limit and an offline analysis instead of a crash</td><td>Warning "Gemini free-tier limit reached… switch on Demo mode" shown; offline analysis displayed</td><td class="pass">Pass</td></tr><tr><td><b>TC17</b></td><td>History is saved in localStorage</td><td>Reload the browser and look at "Recent documents"</td><td>Previously opened documents are listed and can be reopened</td><td>7 documents listed after reload; reopening works</td><td class="pass">Pass</td></tr><tr><td><b>TC18</b></td><td>Responsive layout on mobile</td><td>Open the app at 390×844 (phone size)</td><td>Layout stacks into one column without horizontal scrolling</td><td>Single-column layout, no horizontal scroll</td><td class="pass">Pass</td></tr></table>
+<h3>10.2 Unit tests</h3>
+<table><tr><th>#</th><th>Suite</th><th>Test</th><th>Result</th></tr><tr><td>U01</td><td>client · bidi.test.js</td><td>fixUrduNumbers (Urdu date direction fix) › adds a Left-to-Right Mark before dates inside Urdu text</td><td class="pass">Pass</td></tr><tr><td>U02</td><td>client · bidi.test.js</td><td>fixUrduNumbers (Urdu date direction fix) › leaves English text unchanged</td><td class="pass">Pass</td></tr><tr><td>U03</td><td>client · extract.test.js</td><td>toISODate › parses day-first numeric dates (Pakistan format)</td><td class="pass">Pass</td></tr><tr><td>U04</td><td>client · extract.test.js</td><td>toISODate › parses written dates</td><td class="pass">Pass</td></tr><tr><td>U05</td><td>client · extract.test.js</td><td>toISODate › rejects impossible dates</td><td class="pass">Pass</td></tr><tr><td>U06</td><td>client · extract.test.js</td><td>extraction on sample electricity notice › finds all dates and flags deadlines</td><td class="pass">Pass</td></tr><tr><td>U07</td><td>client · extract.test.js</td><td>extraction on sample electricity notice › finds amounts with currency</td><td class="pass">Pass</td></tr><tr><td>U08</td><td>client · extract.test.js</td><td>extraction on sample electricity notice › finds duty sentences</td><td class="pass">Pass</td></tr><tr><td>U09</td><td>client · extract.test.js</td><td>parties › finds people, organisations and CNIC numbers</td><td class="pass">Pass</td></tr><tr><td>U10</td><td>client · extract.test.js</td><td>helpers › counts days until a deadline</td><td class="pass">Pass</td></tr><tr><td>U11</td><td>client · extract.test.js</td><td>helpers › builds non-overlapping highlight ranges</td><td class="pass">Pass</td></tr><tr><td>U12</td><td>client · extract.test.js</td><td>helpers › splits English and Urdu sentences</td><td class="pass">Pass</td></tr><tr><td>U13</td><td>client · extract.test.js</td><td>offline mode › produces an analysis without AI</td><td class="pass">Pass</td></tr><tr><td>U14</td><td>client · extract.test.js</td><td>offline mode › answers Roman Urdu questions by retrieval</td><td class="pass">Pass</td></tr><tr><td>U15</td><td>client · extract.test.js</td><td>context sentences › keeps "Rs." inside the sentence used as context</td><td class="pass">Pass</td></tr><tr><td>U16</td><td>server · api.test.js</td><td>health reports no AI when no keys are set</td><td class="pass">Pass</td></tr><tr><td>U17</td><td>server · api.test.js</td><td>analyze rejects text that is too short (400)</td><td class="pass">Pass</td></tr><tr><td>U18</td><td>server · api.test.js</td><td>analyze returns 503 NO_KEY without keys</td><td class="pass">Pass</td></tr><tr><td>U19</td><td>server · api.test.js</td><td>analyze calls Gemini, normalises the JSON and caches the result</td><td class="pass">Pass</td></tr><tr><td>U20</td><td>server · api.test.js</td><td>rate limit (429) from Gemini falls back to Groq in auto mode</td><td class="pass">Pass</td></tr><tr><td>U21</td><td>server · api.test.js</td><td>rate limit with a single provider returns a friendly 429</td><td class="pass">Pass</td></tr><tr><td>U22</td><td>server · api.test.js</td><td>chat rejects an empty question</td><td class="pass">Pass</td></tr><tr><td>U23</td><td>server · api.test.js</td><td>ocr rejects non-image input</td><td class="pass">Pass</td></tr><tr><td>U24</td><td>server · api.test.js</td><td>parseJsonLoose handles fenced and noisy JSON</td><td class="pass">Pass</td></tr><tr><td>U25</td><td>server · api.test.js</td><td>normalizeAnalysis fills missing fields and drops bad ISO dates</td><td class="pass">Pass</td></tr><tr><td>U26</td><td>server · api.test.js</td><td>provider order respects AI_PROVIDER=groq</td><td class="pass">Pass</td></tr></table>
+<h3>10.3 Results and observations</h3>
+<ul>
+<li>All test cases passed. Two defects were found by these tests during development and fixed: the sentence splitter broke sentences
+after "Rs." (fixed with an abbreviation rule), and dates inside Urdu text were displayed reversed, e.g. 2027-01-05 instead of 05-01-2027
+(fixed by marking numbers left-to-right; verified with pixel matching).</li>
+<li>The PDF export originally failed on Tailwind's <code>oklch()</code> colours with html2canvas; it was replaced by html-to-image and a canvas Urdu renderer.</li>
+<li>Tesseract.js read the printed English notice photo correctly (amount 18,450 and date 05-01-2027 found). OCR of Urdu documents is slower and less accurate; Gemini Vision is offered for those.</li>
+</ul>
+</section>
+
+<section class="chapter">
+<h2>11. Limitations</h2>
+<ul>
+<li>The AI can make mistakes or miss details; the original text is always shown and the app is <b>not legal advice</b>.</li>
+<li>Free tiers have per-minute and daily request limits; heavy use needs waiting, the Groq fallback or Demo mode.</li>
+<li>AI features and the first OCR model download need internet; without it only Demo/offline mode works.</li>
+<li>Tesseract OCR quality drops on blurred, skewed or handwritten documents and on Urdu Nastaliq print.</li>
+<li>Very long documents are cut to the first 30,000 characters (PDFs to 15 pages) to stay inside free-tier limits.</li>
+<li>Offline mode cannot produce an Urdu summary; Urdu text-to-speech depends on voices installed in the browser.</li>
+<li>History is stored only in one browser; there are no user accounts or cloud sync.</li>
+</ul>
+<h2>12. Future Work</h2>
+<ul>
+<li>Fully offline AI with a small local model (Ollama on the laptop, or WebLLM/Transformers.js in the browser).</li>
+<li>Better Urdu OCR (fine-tuned Nastaliq model) and handwriting support.</li>
+<li>Templates and glossaries for common Pakistani documents (utility bills, FBR notices, NADRA, court summons) and links to official helplines.</li>
+<li>Reply-letter and application drafts (e.g., installment request) in English and Urdu.</li>
+<li>Mobile app (PWA) with camera capture, WhatsApp sharing and push reminders before deadlines.</li>
+<li>Optional accounts with encrypted cloud history; Sindhi, Punjabi and Pashto explanations.</li>
+</ul>
+</section>
+
+<section class="chapter">
+<h2>13. Contribution of Each Member</h2>
+<table><tr><th>Member</th><th>Roll No.</th><th>Main contribution</th></tr>
+<tr><td><b>M. Faran Ishfaq</b></td><td>41000</td><td>Group lead. Node.js/Express server, Gemini + Groq AI integration (ai.js, prompts.js), fallback & caching, GitHub repository setup.</td></tr><tr><td><b>Haleema Niaz</b></td><td>41037</td><td>Module 1: PDF/image upload and OCR (pdf.js, Tesseract.js, Gemini Vision option), upload UI, OCR test files.</td></tr><tr><td><b>Fatima tu Zahra</b></td><td>40986</td><td>Modules 2 & 3: bilingual summary UI (Urdu RTL/Nastaliq), key-information extraction and highlighting, SRS and UML diagrams.</td></tr><tr><td><b>Iqra Arooj</b></td><td>40998</td><td>Modules 4 & 5: Q&A chat (incl. voice), PDF export (jsPDF), test case design and execution, report and presentation.</td></tr></table>
+<p>All members took part in requirement gathering, testing the application with real documents, and preparing the presentation.
+Each member's commits can be seen in the GitHub history.</p>
+
+<h2>14. GitHub Repository and How to Run</h2>
+<div class="callout"><b>Repository:</b> <a href="https://github.com/iamfarankhancx/KaghazAsaan">https://github.com/iamfarankhancx/KaghazAsaan</a></div>
+<ol>
+<li>Install Node.js 20+ and clone the repository (or unzip the <code>code</code> folder).</li>
+<li><code>npm install</code></li>
+<li>Copy <code>server/.env.example</code> to <code>server/.env</code> and paste a free Gemini key from <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> (optional: Groq key).</li>
+<li><code>npm run dev</code> and open <code>http://localhost:5173</code>.</li>
+<li>Tests: <code>npm test</code> and <code>npm run test:e2e</code>.</li>
+</ol>
+<h3>References</h3>
+<ul>
+<li>Google AI for Developers – Gemini API documentation, ai.google.dev</li>
+<li>Groq – OpenAI-compatible chat completions API, console.groq.com/docs</li>
+<li>Tesseract.js – github.com/naptha/tesseract.js · Mozilla pdf.js – mozilla.github.io/pdf.js</li>
+<li>jsPDF – github.com/parallax/jsPDF · React – react.dev · Vite – vite.dev · Tailwind CSS – tailwindcss.com</li>
+<li>MDN Web Docs – Web Speech API, Canvas 2D <code>direction</code>, Unicode Bidirectional Algorithm (UAX #9)</li>
+</ul>
+</section>
+</body></html>

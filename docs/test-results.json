@@ -1,0 +1,168 @@
+{
+  "ranAt": "2026-12-25T04:40:41.355Z",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "id": "TC01",
+      "title": "Home page loads and shows server/AI status",
+      "steps": "Open http://localhost:5173 with server running without API key",
+      "expected": "Upload panel, 3 sample documents and status \"No API key – offline mode\" are shown",
+      "actual": "Home page shown with 3 samples; status: \"No API key – offline mode\"",
+      "status": "Pass",
+      "ms": 301
+    },
+    {
+      "id": "TC02",
+      "title": "Open sample document in Demo mode – English summary",
+      "steps": "Turn on Demo mode, click \"Electricity Disconnection Notice\"",
+      "expected": "Workspace opens with plain-English summary, urgency \"high\" and highlighted text",
+      "actual": "English summary shown (mentions Rs. 18,450); 16 highlights in document text",
+      "status": "Pass",
+      "ms": 793
+    },
+    {
+      "id": "TC03",
+      "title": "Switch summary to Urdu",
+      "steps": "In Summary tab click \"اردو\"",
+      "expected": "Summary is shown in Urdu script, right-to-left, Nastaliq font",
+      "actual": "Urdu summary displayed, direction=rtl, font=\"Noto Nastaliq Urdu\"; dates keep correct order (6 numbers marked LTR)",
+      "status": "Pass",
+      "ms": 1476
+    },
+    {
+      "id": "TC04",
+      "title": "Key information extraction (dates, amounts, parties, duties)",
+      "steps": "Open \"Key info\" tab",
+      "expected": "Dates sorted with deadline badges & countdown; 3 amounts; parties and duties listed",
+      "actual": "5 dates (3 deadlines with countdown), 3 amounts, parties & duties shown",
+      "status": "Pass",
+      "ms": 463
+    },
+    {
+      "id": "TC05",
+      "title": "Chat – Roman Urdu question (Demo mode)",
+      "steps": "Ask tab → type \"Kitni raqam deni hai?\" → Ask",
+      "expected": "Answer in Roman Urdu mentioning Rs. 18,450",
+      "actual": "Roman Urdu answer with Rs. 18,450 shown; Urdu suggested question answered in Urdu",
+      "status": "Pass",
+      "ms": 1674
+    },
+    {
+      "id": "TC06",
+      "title": "Chat – question not in document (offline retrieval)",
+      "steps": "Ask \"zzz qqq xyz\"",
+      "expected": "App says it could not find this in the document (no made-up answer)",
+      "actual": "Answer: \"Offline mode: I could not find a sentence in the document about this…\"",
+      "status": "Pass",
+      "ms": 599
+    },
+    {
+      "id": "TC07",
+      "title": "Export summary as PDF",
+      "steps": "Export tab → choose Both → Download PDF",
+      "expected": "A PDF file is downloaded containing the summary (English + Urdu)",
+      "actual": "Downloaded \"KaghazAsaan-Final-Disconnection-Notice-Unpaid-Electricity-Bill.pdf\" (843 KB, valid PDF header)",
+      "status": "Pass",
+      "ms": 5395
+    },
+    {
+      "id": "TC08",
+      "title": "Upload digital PDF (pdf.js text layer)",
+      "steps": "Upload samples/tax-notice-digital.pdf",
+      "expected": "Text is extracted directly (no OCR) and contains \"15-01-2027\"",
+      "actual": "Extracted with \"pdf text layer\"; deadline 15-01-2027 highlighted; offline analysis shown with warning",
+      "status": "Pass",
+      "ms": 1483
+    },
+    {
+      "id": "TC09",
+      "title": "Upload photo of a notice (Tesseract.js OCR)",
+      "steps": "OCR language English, upload samples/electricity-notice-photo.png",
+      "expected": "OCR reads the text in the browser; amount \"18,450\" and date \"05-01-2027\" are found",
+      "actual": "Tesseract OCR extracted 1799 chars; \"18,450\" found; date 05-01-2027 found",
+      "status": "Pass",
+      "ms": 55231
+    },
+    {
+      "id": "TC10",
+      "title": "Upload scanned PDF (no text layer → OCR fallback)",
+      "steps": "Upload samples/electricity-notice-scanned.pdf",
+      "expected": "App detects scanned page, runs OCR and shows the text",
+      "actual": "Method shown as \"OCR (tesseract)\"; notice text extracted from the scanned page",
+      "status": "Pass",
+      "ms": 4454
+    },
+    {
+      "id": "TC11",
+      "title": "Unsupported file type is rejected",
+      "steps": "Upload a .docx file",
+      "expected": "Friendly error: \"Unsupported file…\"; app stays on home page",
+      "actual": "Error \"Unsupported file. Please upload a PDF, image (PNG/JPG/WEBP) or .txt file.\" shown",
+      "status": "Pass",
+      "ms": 268
+    },
+    {
+      "id": "TC12",
+      "title": "Paste text validation",
+      "steps": "Paste text tab → type \"hello\"",
+      "expected": "\"Explain this text\" button stays disabled for text under 20 characters",
+      "actual": "Button disabled (5 characters entered)",
+      "status": "Pass",
+      "ms": 89
+    },
+    {
+      "id": "TC13",
+      "title": "AI analysis through server (Gemini API format)",
+      "steps": "Start server with GEMINI key (mock endpoint), paste a water bill notice, click Explain",
+      "expected": "Server calls Gemini, returns JSON; UI shows \"Source: Google Gemini\" with English + Urdu summary",
+      "actual": "Summary from provider \"gemini\" displayed in English and Urdu",
+      "status": "Pass",
+      "ms": 2354
+    },
+    {
+      "id": "TC14",
+      "title": "AI question-answer chat",
+      "steps": "Ask tab → \"When is the last date?\"",
+      "expected": "Answer from Gemini shown with \"Gemini\" badge",
+      "actual": "AI answer \"The last date to pay is 20-01-2027\" shown with Gemini badge",
+      "status": "Pass",
+      "ms": 450
+    },
+    {
+      "id": "TC15",
+      "title": "Result caching saves API quota",
+      "steps": "Paste the same text again",
+      "expected": "Result comes from cache – no new Gemini request",
+      "actual": "Source shown as \"Saved result (cache)\"; 0 new API calls",
+      "status": "Pass",
+      "ms": 1548
+    },
+    {
+      "id": "TC16",
+      "title": "Free-tier limit reached (HTTP 429) – graceful fallback",
+      "steps": "Mock Gemini returns 429; paste a new notice",
+      "expected": "Friendly warning about the limit and an offline analysis instead of a crash",
+      "actual": "Warning \"Gemini free-tier limit reached… switch on Demo mode\" shown; offline analysis displayed",
+      "status": "Pass",
+      "ms": 1505
+    },
+    {
+      "id": "TC17",
+      "title": "History is saved in localStorage",
+      "steps": "Reload the browser and look at \"Recent documents\"",
+      "expected": "Previously opened documents are listed and can be reopened",
+      "actual": "7 documents listed after reload; reopening works",
+      "status": "Pass",
+      "ms": 1153
+    },
+    {
+      "id": "TC18",
+      "title": "Responsive layout on mobile",
+      "steps": "Open the app at 390×844 (phone size)",
+      "expected": "Layout stacks into one column without horizontal scrolling",
+      "actual": "Single-column layout, no horizontal scroll",
+      "status": "Pass",
+      "ms": 1258
+    }
+  ]
+}
