@@ -35,7 +35,7 @@ or the free limit is reached, result caching (saves quota), history in localStor
 
 | Need | Free tool | Where it runs |
 |---|---|---|
-| Text AI (summary, extraction, chat) | **Google Gemini API** (`gemini-2.5-flash`, free key from Google AI Studio) | Server → Google |
+| Text AI (summary, extraction, chat) | **Google Gemini API** (`gemini-3.5-flash-lite`, free key from Google AI Studio) | Server → Google |
 | Text AI fallback | **Groq API** free tier (`llama-3.3-70b-versatile`) – optional | Server → Groq |
 | AI OCR (optional) | **Gemini Vision** (same free key) | Server → Google |
 | OCR | **Tesseract.js** (`eng` + `urd` language models) | In the browser |
@@ -98,7 +98,7 @@ Then open **<http://localhost:5173>**. The API server runs on port 5000 (the Rea
 ## Tests
 
 ```bash
-npm test               # unit tests: client (Vitest, 15 tests) + server (node:test, 11 tests)
+npm test               # unit tests: client (Vitest, 15 tests) + server (node:test, 13 tests)
 npm run test:e2e       # 18 end-to-end tests in headless Edge/Chrome (also refreshes docs/screenshots)
 ```
 The end-to-end tests start the real app. AI test cases use a local **mock Gemini** server that answers in the same
@@ -156,7 +156,9 @@ KaghazAsaan/
 | "No API key – offline mode" | Add `GEMINI_API_KEY` to `server/.env` and restart `npm run dev`. |
 | "free-tier limit reached" | Wait a minute, add a Groq key as fallback, or switch on **Demo mode**. |
 | OCR is slow the first time | The Tesseract language model is downloaded once and then cached by the browser. |
-| Gemini model not found | Change `GEMINI_MODEL` in `server/.env` to a current free model, e.g. `gemini-flash-latest`. |
+| "Gemini model not found or retired" | Google retires old models. Set `GEMINI_MODEL` in `server/.env` to a current free model (default `gemini-3.5-flash-lite`; see the model list in Google AI Studio) and restart. |
+| "Groq API key is invalid" | `GROQ_API_KEY` must be a key from console.groq.com (starts with `gsk_`), not the Gemini key. Leave it empty if you do not use Groq. |
+| "Gemini is busy (high demand)" | Temporary on Google's side – the server already retries once. Wait a minute or use Demo mode. |
 
 ## Disclaimer
 KaghazAsaan explains documents for **understanding only**. It is **not legal advice**. Always check the original

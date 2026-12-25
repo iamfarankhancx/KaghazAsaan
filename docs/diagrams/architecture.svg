@@ -103,7 +103,7 @@
 
   <rect x="998" y="190" width="160" height="130" class="bx" fill="#fff" stroke="#7c3aed"/>
   <text x="1078" y="216" class="bt">Google Gemini</text>
-  <text x="1078" y="238" class="bs">gemini-2.5-flash</text>
+  <text x="1078" y="238" class="bs">gemini-3.5-flash-lite</text>
   <text x="1078" y="258" class="bs">summary · extraction</text>
   <text x="1078" y="276" class="bs">chat · vision OCR</text>
   <text x="1078" y="300" class="bs">(primary)</text>

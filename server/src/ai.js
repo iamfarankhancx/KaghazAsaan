@@ -41,6 +41,12 @@ function mapHttpError(provider, status, bodyText) {
   if (status === 401 || status === 403) {
     return new AIError(`${provider} API key is invalid or not allowed. Check server/.env`, 401, 'BAD_KEY');
   }
+  if (status === 404) {
+    return new AIError(`${provider} model not found or retired. Set a current model name in server/.env (see the README).`, 502, 'BAD_MODEL');
+  }
+  if (status === 503) {
+    return new AIError(`${provider} is busy right now (high demand). Please try again in a minute.`, 503, 'BUSY');
+  }
   return new AIError(`${provider} request failed (HTTP ${status}).`, 502, 'UPSTREAM');
 }
 
@@ -49,7 +55,7 @@ function mapHttpError(provider, status, bodyText) {
  * images:   optional [{ mimeType, data(base64) }] attached to the last user message (Gemini only)
  */
 async function callGemini({ system, messages, json, images }, env, fetchImpl) {
-  const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const contents = messages.map((m, i) => {
     const parts = [{ text: m.content }];
     if (images && i === messages.length - 1) {
@@ -113,15 +119,27 @@ export async function generate(request, { env = process.env, fetchImpl = fetch }
       'NO_KEY'
     );
   }
-  let lastErr;
+  const errors = [];
   for (const p of providers) {
-    try {
-      return await CALLERS[p](request, env, fetchImpl);
-    } catch (err) {
-      lastErr = err instanceof AIError ? err : new AIError(`${p}: ${err.message}`, 502, 'NETWORK');
+    // one quick retry when the provider is only temporarily busy (HTTP 503)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await CALLERS[p](request, env, fetchImpl);
+      } catch (err) {
+        const e = err instanceof AIError ? err : new AIError(`${p}: ${err.message}`, 502, 'NETWORK');
+        if (e.code === 'BUSY' && attempt === 0) {
+          await new Promise((r) => setTimeout(r, Number(env.AI_RETRY_MS ?? 1500)));
+          continue;
+        }
+        errors.push(e);
+        break;
+      }
     }
   }
-  throw lastErr;
+  // Report the main provider's error (the real cause); mention the backup only as a note.
+  const [main, ...rest] = errors;
+  if (rest.length) main.message += ` (Backup also failed: ${rest.map((e) => e.message).join(' ')})`;
+  throw main;
 }
 
 /** Parse JSON even if the model wrapped it in ```json fences. */

@@ -254,7 +254,7 @@ ${img('diagrams/use-case.png', 'Figure 1 – Use case diagram of KaghazAsaan')}
 PDF export (jsPDF), speech (Web Speech API) and storage (localStorage) run here. Documents never leave the laptop as images unless the user selects Gemini Vision OCR.</li>
 <li><b>Node.js + Express API.</b> A thin server that holds the API keys in <code>.env</code>, builds the prompts, calls the AI providers in
 order (Gemini → Groq), parses and normalises the JSON, and caches results. Endpoints: <code>/api/health</code>, <code>/api/analyze</code>, <code>/api/chat</code>, <code>/api/ocr</code>.</li>
-<li><b>Free cloud AI.</b> Google Gemini (<code>gemini-2.5-flash</code>) is the primary model; Groq (<code>llama-3.3-70b-versatile</code>) is an optional fallback.</li>
+<li><b>Free cloud AI.</b> Google Gemini (<code>gemini-3.5-flash-lite</code>) is the primary model; Groq (<code>llama-3.3-70b-versatile</code>) is an optional fallback.</li>
 </ol>
 ${img('diagrams/architecture.png', 'Figure 2 – System architecture')}
 <h3>7.1 Processing flow</h3>
@@ -273,7 +273,7 @@ ${img('diagrams/architecture.png', 'Figure 2 – System architecture')}
 <tr><td>Front-end</td><td>React 19, Vite 8</td><td>Single-page application, fast dev server</td><td>Free, open source</td></tr>
 <tr><td>Styling</td><td>Tailwind CSS 4, lucide-react icons, Inter + Noto Nastaliq Urdu (Fontsource)</td><td>Modern responsive UI, correct Urdu script</td><td>Free</td></tr>
 <tr><td>Back-end</td><td>Node.js 24, Express 5, dotenv, cors</td><td>API proxy that keeps keys secret</td><td>Free</td></tr>
-<tr><td>AI (text)</td><td><b>Google Gemini API</b> – gemini-2.5-flash (Google AI Studio free key)</td><td>Summary EN/UR, extraction (JSON), chat</td><td>Free tier</td></tr>
+<tr><td>AI (text)</td><td><b>Google Gemini API</b> – gemini-3.5-flash-lite (Google AI Studio free key)</td><td>Summary EN/UR, extraction (JSON), chat</td><td>Free tier</td></tr>
 <tr><td>AI (fallback)</td><td><b>Groq API</b> – llama-3.3-70b-versatile</td><td>Used automatically if Gemini fails / limit reached</td><td>Free tier</td></tr>
 <tr><td>AI (vision)</td><td>Gemini Vision (same key)</td><td>Optional OCR for difficult Urdu scans</td><td>Free tier</td></tr>
 <tr><td>OCR</td><td><b>Tesseract.js 7</b> (eng + urd models)</td><td>OCR of photos and scanned PDFs in the browser</td><td>Free, open source</td></tr>

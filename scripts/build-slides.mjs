@@ -216,7 +216,7 @@ add({
     B(9.5, 1.4, 3.25, 5.3, [
       'Browser: React UI, pdf.js + Tesseract.js OCR, jsPDF export, Web Speech, localStorage',
       'Express API: /analyze, /chat, /ocr, /health — keys in server/.env',
-      'AI: Gemini 2.5 Flash, automatic fallback to Groq Llama 3.3',
+      'AI: Gemini 3.5 Flash-Lite, automatic fallback to Groq Llama 3.3',
       'Only extracted text is sent to the AI',
     ], { size: 14 }),
   ],

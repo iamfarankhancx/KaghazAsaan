@@ -3,7 +3,7 @@
 End-to-end tests were executed automatically on **25/12/2026, 09:40:41** in headless **Microsoft Edge** with `npm run test:e2e`.
 AI test cases (TC13–TC16) use a local mock server that answers exactly like the Google Gemini API, so they run without a key or quota.
 
-**Result: 18/18 end-to-end test cases passed · 26/26 unit tests passed.**
+**Result: 18/18 end-to-end test cases passed · 28/28 unit tests passed.**
 
 | ID | Test case | Steps | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|---|
@@ -50,9 +50,11 @@ AI test cases (TC13–TC16) use a local mock server that answers exactly like th
 | U18 | server · api.test.js | analyze returns 503 NO_KEY without keys | Pass |
 | U19 | server · api.test.js | analyze calls Gemini, normalises the JSON and caches the result | Pass |
 | U20 | server · api.test.js | rate limit (429) from Gemini falls back to Groq in auto mode | Pass |
-| U21 | server · api.test.js | rate limit with a single provider returns a friendly 429 | Pass |
-| U22 | server · api.test.js | chat rejects an empty question | Pass |
-| U23 | server · api.test.js | ocr rejects non-image input | Pass |
-| U24 | server · api.test.js | parseJsonLoose handles fenced and noisy JSON | Pass |
-| U25 | server · api.test.js | normalizeAnalysis fills missing fields and drops bad ISO dates | Pass |
-| U26 | server · api.test.js | provider order respects AI_PROVIDER=groq | Pass |
+| U21 | server · api.test.js | when Gemini and Groq both fail, the Gemini (main) error is reported | Pass |
+| U22 | server · api.test.js | Gemini "high demand" (503) is retried once | Pass |
+| U23 | server · api.test.js | rate limit with a single provider returns a friendly 429 | Pass |
+| U24 | server · api.test.js | chat rejects an empty question | Pass |
+| U25 | server · api.test.js | ocr rejects non-image input | Pass |
+| U26 | server · api.test.js | parseJsonLoose handles fenced and noisy JSON | Pass |
+| U27 | server · api.test.js | normalizeAnalysis fills missing fields and drops bad ISO dates | Pass |
+| U28 | server · api.test.js | provider order respects AI_PROVIDER=groq | Pass |

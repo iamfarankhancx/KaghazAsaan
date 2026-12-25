@@ -90,6 +90,33 @@ test('rate limit (429) from Gemini falls back to Groq in auto mode', async () =>
   server.close();
 });
 
+test('when Gemini and Groq both fail, the Gemini (main) error is reported', async () => {
+  const fetchImpl = async (u) =>
+    u.includes('generativelanguage')
+      ? { ok: false, status: 404, text: async () => '{"error":{"message":"model is no longer available"}}' }
+      : { ok: false, status: 401, text: async () => '{}' };
+  const { server, url } = await start(createApp({ env: { GEMINI_API_KEY: 'a', GROQ_API_KEY: 'wrong' }, fetchImpl }));
+  const res = await fetch(`${url}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: DOC, question: 'Amount?' }) });
+  const body = await res.json();
+  assert.equal(body.code, 'BAD_MODEL');
+  assert.match(body.error, /^Gemini model not found/);
+  assert.match(body.error, /Backup also failed: Groq API key is invalid/);
+  server.close();
+});
+
+test('Gemini "high demand" (503) is retried once', async () => {
+  let n = 0;
+  const fetchImpl = async () =>
+    ++n === 1
+      ? { ok: false, status: 503, text: async () => '{}' }
+      : { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Rs. 18,450' }] } }] }) };
+  const { server, url } = await start(createApp({ env: { GEMINI_API_KEY: 'a', AI_RETRY_MS: '0' }, fetchImpl }));
+  const r = await (await fetch(`${url}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: DOC, question: 'Amount?' }) })).json();
+  assert.equal(r.answer, 'Rs. 18,450');
+  assert.equal(n, 2);
+  server.close();
+});
+
 test('rate limit with a single provider returns a friendly 429', async () => {
   const { fetchImpl } = geminiMock('', 429);
   const { server, url } = await start(createApp({ env: { GEMINI_API_KEY: 'a' }, fetchImpl }));

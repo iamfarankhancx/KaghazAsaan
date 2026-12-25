@@ -22,7 +22,7 @@ export function createApp({ env = process.env, fetchImpl = fetch } = {}) {
       aiAvailable: providers.length > 0,
       providers,
       vision: providers.includes('gemini'),
-      models: { gemini: env.GEMINI_MODEL || 'gemini-2.5-flash', groq: env.GROQ_MODEL || 'llama-3.3-70b-versatile' },
+      models: { gemini: env.GEMINI_MODEL || 'gemini-3.5-flash-lite', groq: env.GROQ_MODEL || 'llama-3.3-70b-versatile' },
     });
   });
 
